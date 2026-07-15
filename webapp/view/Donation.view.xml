@@ -1,0 +1,341 @@
+<mvc:View
+    controllerName="expiry.app.controller.Donation"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f">
+
+    <f:DynamicPage id="donationPage" headerExpanded="true" showFooter="true">
+
+        <!-- ═══ TITLE ═══ -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:navigationActions>
+                    <Button icon="sap-icon://nav-back" tooltip="Back"
+                        press="onNavBack" type="Transparent"
+                        class="shelfsense-header-btn" />
+                </f:navigationActions>
+                <f:heading>
+                    <HBox alignItems="Center">
+                        <VBox justifyContent="Center" alignItems="Center"
+                            class="shelfsense-logo-box sapUiSmallMarginEnd"
+                            style="background:rgba(230,57,70,0.25);border-color:rgba(230,57,70,0.4)">
+                            <core:Icon src="sap-icon://heart" size="1rem" color="#ff8fa3" />
+                        </VBox>
+                        <VBox justifyContent="Center">
+                            <Text text="Donation Trigger" class="shelfsense-appname" />
+                            <Text text="Charity partner selection" class="shelfsense-storename" />
+                        </VBox>
+                    </HBox>
+                </f:heading>
+                <f:snappedHeading>
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://heart" size="1rem" color="#ff8fa3"
+                            class="sapUiSmallMarginEnd" />
+                        <Text text="Donation Trigger" class="shelfsense-appname" />
+                    </HBox>
+                </f:snappedHeading>
+                <f:content>
+                    <HBox justifyContent="Center" alignItems="Center" width="100%">
+                        <ObjectStatus id="donationBatchStatus" text="" state="Warning"
+                            icon="sap-icon://products"
+                            style="background:rgba(255,255,255,0.12);border-radius:20px;padding:0.2rem 0.8rem" />
+                    </HBox>
+                </f:content>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- ═══ HEADER — batch summary ═══ -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <VBox class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom">
+
+                    <!-- Batch context banner -->
+                    <MessageStrip
+                        id="donationContextBanner"
+                        text=""
+                        type="Warning"
+                        showIcon="true"
+                        class="sapUiSmallMarginBottom" />
+
+                    <!-- Batch quick info -->
+                    <HBox wrap="Wrap" class="sapUiSmallMarginBottom">
+                        <VBox class="sapUiSmallMarginEnd" style="min-width:160px">
+                            <Label text="Product" style="font-size:0.75rem;color:#888" />
+                            <Text id="donProductName" text="—" style="font-weight:600" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd" style="min-width:120px">
+                            <Label text="Expiry Date" style="font-size:0.75rem;color:#888" />
+                            <ObjectStatus id="donExpiryDate" text="—" state="Warning" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd" style="min-width:120px">
+                            <Label text="Units Available" style="font-size:0.75rem;color:#888" />
+                            <Text id="donStockQty" text="—" style="font-weight:600;color:#006DBE" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd" style="min-width:140px">
+                            <Label text="Retail Value" style="font-size:0.75rem;color:#888" />
+                            <Text id="donRetailValue" text="—" style="font-weight:600" />
+                        </VBox>
+                        <VBox style="min-width:140px">
+                            <Label text="Tax Benefit (est.)" style="font-size:0.75rem;color:#888" />
+                            <ObjectStatus id="donTaxBenefit" text="—" state="Success" />
+                        </VBox>
+                    </HBox>
+
+                </VBox>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- ═══ CONTENT ═══ -->
+        <f:content>
+            <VBox class="sapUiSmallMarginBeginEnd">
+
+                <!-- Step indicator -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom" justifyContent="Center">
+                    <HBox id="step1Indicator" alignItems="Center" class="sapUiSmallMarginEnd">
+                        <core:Icon id="step1Icon" src="sap-icon://circle-task-2" color="#006DBE" size="1.2rem" class="sapUiTinyMarginEnd" />
+                        <Text text="1. Select Partner" class="shelfsense-step-active sapUiSmallMarginEnd" />
+                    </HBox>
+                    <core:Icon src="sap-icon://slim-arrow-right" color="#ccc" class="sapUiSmallMarginEnd" />
+                    <HBox id="step2Indicator" alignItems="Center" class="sapUiSmallMarginEnd">
+                        <core:Icon id="step2Icon" src="sap-icon://circle-task" color="#aaa" size="1.2rem" class="sapUiTinyMarginEnd" />
+                        <Text id="step2Text" text="2. Confirm Details" class="shelfsense-step-inactive sapUiSmallMarginEnd" />
+                    </HBox>
+                    <core:Icon src="sap-icon://slim-arrow-right" color="#ccc" class="sapUiSmallMarginEnd" />
+                    <HBox alignItems="Center">
+                        <core:Icon id="step3Icon" src="sap-icon://circle-task" color="#aaa" size="1.2rem" class="sapUiTinyMarginEnd" />
+                        <Text id="step3Text" text="3. Done" class="shelfsense-step-inactive" />
+                    </HBox>
+                </HBox>
+
+                <!-- ── STEP 1: Partner Selection ── -->
+                <Panel id="step1Panel" expandable="false" class="shelfsense-card sapUiSmallMarginBottom">
+                    <headerToolbar>
+                        <Toolbar style="background:#fdecea;min-height:2.5rem">
+                            <core:Icon src="sap-icon://map" color="#e63946" class="sapUiSmallMarginEnd" />
+                            <Title text="Nearby Charity Partners" level="H5" />
+                            <ToolbarSpacer />
+                            <Text id="partnerCountText" text="" style="color:#666;font-size:0.8rem" />
+                        </Toolbar>
+                    </headerToolbar>
+                    <content>
+                        <VBox class="sapUiSmallMarginTop">
+                            <List
+                                id="partnerList"
+                                items="{donationModel>/partners}"
+                                mode="SingleSelectMaster"
+                                selectionChange="onPartnerSelect"
+                                noDataText="No compatible partners found for this product category.">
+                                <CustomListItem>
+                                    <HBox alignItems="Center" class="sapUiSmallMargin" justifyContent="SpaceBetween">
+
+                                        <!-- Partner icon + info -->
+                                        <HBox alignItems="Center">
+                                            <VBox
+                                                alignItems="Center"
+                                                justifyContent="Center"
+                                                style="width:3rem;height:3rem;border-radius:50%;background:#fdecea;min-width:3rem"
+                                                class="sapUiSmallMarginEnd">
+                                                <core:Icon src="sap-icon://heart" color="#e63946" size="1.2rem" />
+                                            </VBox>
+                                            <VBox>
+                                                <HBox alignItems="Center">
+                                                    <Text text="{donationModel>name}" style="font-weight:700;font-size:0.95rem" class="sapUiTinyMarginEnd" />
+                                                    <ObjectStatus
+                                                        text="{donationModel>type}"
+                                                        state="Information"
+                                                        style="font-size:0.72rem" />
+                                                </HBox>
+                                                <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                                    <core:Icon src="sap-icon://map-2" color="#888" size="0.75rem" class="sapUiTinyMarginEnd" />
+                                                    <Text text="{donationModel>address}" style="color:#666;font-size:0.8rem" />
+                                                </HBox>
+                                                <HBox alignItems="Center" class="sapUiTinyMarginTop" wrap="Wrap">
+                                                    <HBox alignItems="Center" class="sapUiSmallMarginEnd">
+                                                        <core:Icon src="sap-icon://physical-activity" color="#888" size="0.75rem" class="sapUiTinyMarginEnd" />
+                                                        <Text text="{donationModel>contact_person}" style="color:#555;font-size:0.8rem" />
+                                                    </HBox>
+                                                    <HBox alignItems="Center" class="sapUiSmallMarginEnd">
+                                                        <core:Icon src="sap-icon://phone" color="#888" size="0.75rem" class="sapUiTinyMarginEnd" />
+                                                        <Text text="{donationModel>phone}" style="color:#555;font-size:0.8rem" />
+                                                    </HBox>
+                                                    <HBox alignItems="Center">
+                                                        <core:Icon src="sap-icon://time" color="#888" size="0.75rem" class="sapUiTinyMarginEnd" />
+                                                        <Text text="{donationModel>operating_hours}" style="color:#555;font-size:0.8rem" />
+                                                    </HBox>
+                                                </HBox>
+                                            </VBox>
+                                        </HBox>
+
+                                        <!-- Right side: distance + rating + pickup badge -->
+                                        <VBox alignItems="End" style="min-width:100px">
+                                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                                <core:Icon src="sap-icon://locate-me" color="#006DBE" size="0.75rem" class="sapUiTinyMarginEnd" />
+                                                <Text text="{donationModel>distance_km} km away" style="font-weight:600;color:#006DBE;font-size:0.85rem" />
+                                            </HBox>
+                                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                                <core:Icon src="sap-icon://favorite" color="#f0ab00" size="0.75rem" class="sapUiTinyMarginEnd" />
+                                                <Text text="{donationModel>rating} / 5.0" style="color:#f0ab00;font-size:0.82rem" />
+                                            </HBox>
+                                            <ObjectStatus
+                                                text="{= ${donationModel>pickup_available} ? 'Pickup Available' : 'Drop-off Only'}"
+                                                state="{= ${donationModel>pickup_available} ? 'Success' : 'Warning'}"
+                                                style="font-size:0.72rem" />
+                                            <Text
+                                                text="{donationModel>total_donations_received} donations received"
+                                                style="color:#aaa;font-size:0.72rem;margin-top:0.2rem" />
+                                        </VBox>
+
+                                    </HBox>
+                                </CustomListItem>
+                            </List>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- ── STEP 2: Confirm Details ── -->
+                <Panel id="step2Panel" expandable="false" visible="false" class="shelfsense-card sapUiSmallMarginBottom">
+                    <headerToolbar>
+                        <Toolbar style="background:#e8f8f0;min-height:2.5rem">
+                            <core:Icon src="sap-icon://accept" color="#107e3e" class="sapUiSmallMarginEnd" />
+                            <Title text="Confirm Donation Details" level="H5" />
+                        </Toolbar>
+                    </headerToolbar>
+                    <content>
+                        <VBox class="sapUiMediumMargin">
+
+                            <!-- Selected partner summary -->
+                            <Panel id="selectedPartnerSummary" expandable="false" class="sapUiSmallMarginBottom" style="background:#f9f9f9;border-left:4px solid #e63946">
+                                <content>
+                                    <HBox alignItems="Center" class="sapUiSmallMargin">
+                                        <core:Icon src="sap-icon://heart" color="#e63946" size="1.4rem" class="sapUiMediumMarginEnd" />
+                                        <VBox>
+                                            <Text id="selectedPartnerName" text="—" style="font-weight:700;font-size:1rem" />
+                                            <Text id="selectedPartnerContact" text="—" style="color:#666;font-size:0.82rem" class="sapUiTinyMarginTop" />
+                                            <Text id="selectedPartnerAddress" text="—" style="color:#888;font-size:0.8rem" class="sapUiTinyMarginTop" />
+                                        </VBox>
+                                    </HBox>
+                                </content>
+                            </Panel>
+
+                            <!-- Donation form -->
+                            <l:Grid defaultSpan="XL6 L6 M12 S12">
+                                <l:content>
+
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <Label text="Units to Donate" required="true" design="Bold" class="sapUiTinyMarginBottom" />
+                                        <StepInput
+                                            id="donationUnits"
+                                            min="1"
+                                            step="1"
+                                            value="0"
+                                            width="100%"
+                                            change="onUnitsChange" />
+                                        <Text id="unitsHint" text="" style="color:#888;font-size:0.75rem;margin-top:0.3rem" />
+                                    </VBox>
+
+                                    <VBox>
+                                        <Label text="Preferred Pickup Time" design="Bold" class="sapUiTinyMarginBottom" />
+                                        <DateTimePicker
+                                            id="pickupTime"
+                                            width="100%"
+                                            placeholder="Select date and time" />
+                                    </VBox>
+
+                                </l:content>
+                            </l:Grid>
+
+                            <VBox class="sapUiSmallMarginTop">
+                                <Label text="Additional Notes (optional)" class="sapUiTinyMarginBottom" />
+                                <TextArea
+                                    id="donationNotes"
+                                    placeholder="e.g. Cold storage required, contact before arrival..."
+                                    rows="3"
+                                    width="100%" />
+                            </VBox>
+
+                            <!-- Impact summary -->
+                            <Panel expandable="false" class="sapUiSmallMarginTop" style="background:#f0f8ff">
+                                <content>
+                                    <HBox justifyContent="SpaceBetween" wrap="Wrap" class="sapUiSmallMargin">
+                                        <VBox alignItems="Center" class="sapUiSmallMarginEnd">
+                                            <core:Icon src="sap-icon://heart" color="#e63946" size="1.5rem" />
+                                            <Text id="impactUnits" text="0 units" style="font-weight:700;font-size:1rem;color:#e63946;margin-top:0.3rem" />
+                                            <Text text="Being Donated" style="color:#888;font-size:0.75rem" />
+                                        </VBox>
+                                        <VBox alignItems="Center" class="sapUiSmallMarginEnd">
+                                            <core:Icon src="sap-icon://money-bills" color="#107e3e" size="1.5rem" />
+                                            <Text id="impactTaxSaving" text="₹0" style="font-weight:700;font-size:1rem;color:#107e3e;margin-top:0.3rem" />
+                                            <Text text="Tax Benefit (est.)" style="color:#888;font-size:0.75rem" />
+                                        </VBox>
+                                        <VBox alignItems="Center" class="sapUiSmallMarginEnd">
+                                            <core:Icon src="sap-icon://delete" color="#bb0000" size="1.5rem" />
+                                            <Text id="impactWasteAvoided" text="₹0" style="font-weight:700;font-size:1rem;color:#bb0000;margin-top:0.3rem" />
+                                            <Text text="Waste Cost Avoided" style="color:#888;font-size:0.75rem" />
+                                        </VBox>
+                                        <VBox alignItems="Center">
+                                            <core:Icon src="sap-icon://person-placeholder" color="#006DBE" size="1.5rem" />
+                                            <Text id="impactMeals" text="~0 meals" style="font-weight:700;font-size:1rem;color:#006DBE;margin-top:0.3rem" />
+                                            <Text text="Meals Enabled" style="color:#888;font-size:0.75rem" />
+                                        </VBox>
+                                    </HBox>
+                                </content>
+                            </Panel>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- ── STEP 3: Success ── -->
+                <VBox id="step3Panel" visible="false" alignItems="Center" class="sapUiLargeMarginTop sapUiLargeMarginBottom">
+                    <core:Icon src="sap-icon://sys-enter-2" color="#107e3e" size="4rem" />
+                    <Title text="Donation Scheduled!" level="H2" class="sapUiSmallMarginTop" style="color:#107e3e" />
+                    <Text id="successMsg" text="" class="sapUiSmallMarginTop" textAlign="Center" style="color:#555;max-width:400px" wrapping="true" />
+                    <Text id="donationIdText" text="" class="sapUiTinyMarginTop" style="color:#aaa;font-size:0.82rem" />
+                    <HBox class="sapUiMediumMarginTop">
+                        <Button text="Back to Dashboard" type="Emphasized" icon="sap-icon://home" press="onGoHome" class="sapUiSmallMarginEnd" />
+                        <Button text="View Donations Log" type="Default" icon="sap-icon://activity-individual" press="onViewDonations" />
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </f:content>
+
+        <!-- ═══ FOOTER ═══ -->
+        <f:footer>
+            <OverflowToolbar style="background:#f0f4f8">
+                <Button
+                    id="cancelBtn"
+                    text="Cancel"
+                    type="Transparent"
+                    icon="sap-icon://decline"
+                    press="onNavBack" />
+                <Button
+                    id="backBtn"
+                    text="Back to Partners"
+                    type="Default"
+                    icon="sap-icon://nav-back"
+                    press="onBack"
+                    visible="false" />
+                <ToolbarSpacer />
+                <Button
+                    id="nextBtn"
+                    text="Continue to Confirm"
+                    type="Emphasized"
+                    icon="sap-icon://slim-arrow-right"
+                    iconFirst="false"
+                    press="onNext"
+                    enabled="false" />
+                <Button
+                    id="submitBtn"
+                    text="Confirm &amp; Schedule Donation"
+                    type="Accept"
+                    icon="sap-icon://heart"
+                    press="onSubmitDonation"
+                    visible="false" />
+            </OverflowToolbar>
+        </f:footer>
+
+    </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,437 @@
+<mvc:View
+    controllerName="expiry.app.controller.Analytics"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:mc="sap.m.table.columnmenu">
+
+    <f:DynamicPage id="analyticsPage" headerExpanded="true" toggleHeaderOnTitleClick="false" showFooter="true">
+
+        <!-- TITLE -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox alignItems="Center">
+                        <Button icon="sap-icon://nav-back" type="Transparent" press="onNavBack"
+                            class="shelfsense-header-btn sapUiTinyMarginEnd" tooltip="Back to Dashboard" />
+                        <VBox justifyContent="Center" alignItems="Center"
+                            class="shelfsense-logo-box sapUiSmallMarginEnd">
+                            <core:Icon src="sap-icon://bar-chart" size="1rem" color="#ffffff" />
+                        </VBox>
+                        <VBox justifyContent="Center">
+                            <HBox alignItems="Center">
+                                <Text text="Analytics" class="shelfsense-appname" />
+                                <Text text="Store Overview" class="shelfsense-apptag" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </f:heading>
+                <f:content>
+                    <HBox justifyContent="Center" alignItems="Center" width="100%">
+                        <VBox alignItems="Center" justifyContent="Center"
+                            class="shelfsense-store-center-box">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://location" size="0.8rem"
+                                    color="#2563eb" class="sapUiTinyMarginEnd" />
+                                <Text text="FreshMart Koramangala · Bengaluru"
+                                    class="shelfsense-store-center" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </f:content>
+                <f:actions>
+                    <Button icon="sap-icon://refresh" text="Refresh" press="onRefresh"
+                        class="shelfsense-header-btn" type="Transparent" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- HEADER: KPI tiles -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <l:Grid defaultSpan="XL2 L4 M6 S6" class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom">
+                    <l:content>
+
+                        <GenericTile header="Total Batches" subheader="All risk levels" frameType="TwoByOne">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{analyticsModel>/kpis/total_batches}"
+                                    valueColor="Neutral" icon="sap-icon://inventory" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Critical %" subheader="Batches needing immediate action"
+                            frameType="TwoByOne" class="shelfsense-tile-critical">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{analyticsModel>/kpis/critical_pct}"
+                                    valueColor="Critical" icon="sap-icon://warning2"
+                                    scale="%" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Est. Total Loss" subheader="If no action taken" frameType="TwoByOne">
+                            <tileContent><TileContent unit="INR"><content>
+                                <NumericContent id="kpiLoss"
+                                    value="{path:'analyticsModel>/kpis/total_loss_inr', formatter:'.formatter.formatTileInr'}"
+                                    valueColor="Critical" icon="sap-icon://money-bills"
+                                    withMargin="false"
+                                    formatterValue="true" truncateValueTo="10" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Saveable Loss" subheader="Actionable batches" frameType="TwoByOne">
+                            <tileContent><TileContent><content>
+                                <NumericContent id="kpiSaved"
+                                    value="{path:'analyticsModel>/kpis/potential_saved_inr', formatter:'.formatter.formatTileInr'}"
+                                    valueColor="Good" icon="sap-icon://accept"
+                                    withMargin="false"
+                                    formatterValue="true" truncateValueTo="10" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Actions Today" subheader="Approved by manager" frameType="TwoByOne">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{analyticsModel>/kpis/actions_taken_today}"
+                                    valueColor="Good" icon="sap-icon://accept" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Donations Today" subheader="Scheduled pickups" frameType="TwoByOne">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{analyticsModel>/kpis/donations_today}"
+                                    valueColor="Good" icon="sap-icon://heart" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                    </l:content>
+                </l:Grid>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- CONTENT -->
+        <f:content>
+            <VBox class="sapUiSmallMarginBeginEnd">
+
+                <!-- Tab bar -->
+                <IconTabBar id="analyticsTabBar" select="onTabSelect"
+                    class="sapUiSmallMarginBottom">
+                    <items>
+                        <IconTabFilter key="overview" icon="sap-icon://bar-chart" text="Overview" />
+                        <IconTabFilter key="supplier" icon="sap-icon://supplier" text="Supplier Scorecard" />
+                        <IconTabFilter key="calendar" icon="sap-icon://appointment-2" text="Expiry Calendar" />
+                        <IconTabFilter key="overrides" icon="sap-icon://edit" text="Override Patterns" />
+                    </items>
+                </IconTabBar>
+
+                <!-- ── OVERVIEW TAB ── -->
+                <l:Grid defaultSpan="XL6 L6 M12 S12" class="sapUiSmallMarginBottom">
+                    <l:content>
+
+                        <!-- Risk Distribution -->
+                        <Panel headerText="Risk Distribution" class="shelfsense-card sapUiSmallMarginBottom"
+                            expandable="false">
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                    <VBox id="riskDistContainer" />
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                        <!-- Action Distribution -->
+                        <Panel headerText="Recommended Actions Breakdown" class="shelfsense-card sapUiSmallMarginBottom"
+                            expandable="false">
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                    <VBox id="actionDistContainer" />
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                    </l:content>
+                </l:Grid>
+
+                <!-- Row 2: Category Risk Table -->
+                <Panel headerText="Category Risk Analysis" class="shelfsense-card sapUiSmallMarginBottom"
+                    expandable="false">
+                    <content>
+                        <Table id="categoryTable"
+                            items="{analyticsModel>/category_stats}"
+                            alternateRowColors="true"
+                            class="shelfsense-table">
+                            <columns>
+                                <Column>
+                                    <Text text="Category" />
+                                </Column>
+                                <Column width="6rem" hAlign="Center">
+                                    <Button text="Batches" type="Transparent" icon="sap-icon://sort"
+                                        press="onSortCategory" class="shelfsense-sort-btn">
+                                        <customData><core:CustomData key="field" value="batch_count" /></customData>
+                                    </Button>
+                                </Column>
+                                <Column width="9rem" hAlign="Center">
+                                    <Button text="Avg Risk" type="Transparent" icon="sap-icon://sort"
+                                        press="onSortCategory" class="shelfsense-sort-btn">
+                                        <customData><core:CustomData key="field" value="avg_risk_score" /></customData>
+                                    </Button>
+                                </Column>
+                                <Column width="9rem" hAlign="Center">
+                                    <Button text="Sell-Through" type="Transparent" icon="sap-icon://sort"
+                                        press="onSortCategory" class="shelfsense-sort-btn">
+                                        <customData><core:CustomData key="field" value="avg_sell_through_pct" /></customData>
+                                    </Button>
+                                </Column>
+                                <Column width="9rem" hAlign="End">
+                                    <Button text="Est. Loss" type="Transparent" icon="sap-icon://sort"
+                                        press="onSortCategory" class="shelfsense-sort-btn">
+                                        <customData><core:CustomData key="field" value="total_loss_inr" /></customData>
+                                    </Button>
+                                </Column>
+                                <Column><Text text="Top Action" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <ObjectStatus
+                                            text="{analyticsModel>category}"
+                                            state="Information"
+                                            icon="sap-icon://tag" />
+                                        <Text text="{analyticsModel>batch_count}" textAlign="Center" />
+                                        <VBox alignItems="Center">
+                                            <ObjectStatus
+                                                text="{analyticsModel>avg_risk_score}"
+                                                state="{path:'analyticsModel>avg_risk_score', formatter:'.formatter.avgScoreState'}" />
+                                            <ProgressIndicator
+                                                percentValue="{analyticsModel>avg_risk_score}"
+                                                state="{path:'analyticsModel>avg_risk_score', formatter:'.formatter.avgScoreState'}"
+                                                width="80px" />
+                                        </VBox>
+                                        <VBox alignItems="Center">
+                                            <Text text="{path:'analyticsModel>avg_sell_through_pct', formatter:'.formatter.formatPct'}" />
+                                            <ProgressIndicator
+                                                percentValue="{analyticsModel>avg_sell_through_pct}"
+                                                state="{path:'analyticsModel>avg_sell_through_pct', formatter:'.formatter.sellThroughState'}"
+                                                width="80px" />
+                                        </VBox>
+                                        <ObjectStatus
+                                            text="{path:'analyticsModel>total_loss_inr', formatter:'.formatter.formatInr'}"
+                                            state="Error" />
+                                        <HBox alignItems="Center">
+                                            <core:Icon
+                                                src="{path:'analyticsModel>top_action', formatter:'.formatter.actionIcon'}"
+                                                color="#006DBE" size="0.9rem" class="sapUiTinyMarginEnd" />
+                                            <Text text="{analyticsModel>top_action}" />
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </content>
+                </Panel>
+
+                <!-- Row 3: Top 5 At-Risk Batches -->
+                <Panel headerText="Top 5 Batches Needing Immediate Attention"
+                    class="shelfsense-card sapUiSmallMarginBottom" expandable="false">
+                    <content>
+                        <Table id="top5Table"
+                            items="{analyticsModel>/top5_at_risk}"
+                            alternateRowColors="true"
+                            class="shelfsense-table">
+                            <columns>
+                                <Column width="7rem"><Text text="Batch ID" /></Column>
+                                <Column><Text text="Product" /></Column>
+                                <Column width="9rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Category" /></Column>
+                                <Column width="6rem" hAlign="Center"><Text text="Days Left" /></Column>
+                                <Column width="9rem" hAlign="Center"><Text text="Risk Score" /></Column>
+                                <Column width="8rem" hAlign="Center"><Text text="Risk Level" /></Column>
+                                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Action" /></Column>
+                                <Column width="8rem" hAlign="End" minScreenWidth="Desktop" demandPopin="true"><Text text="Est. Loss" /></Column>
+                                <Column width="5rem" hAlign="Center"><Text text="" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Inactive">
+                                    <cells>
+                                        <Text text="{analyticsModel>batch_id}"
+                                            style="font-family:monospace;font-size:0.8rem;color:#555" />
+                                        <Text text="{analyticsModel>product_name}" style="font-weight:600" />
+                                        <ObjectStatus text="{analyticsModel>category}" state="Information" icon="sap-icon://tag" />
+                                        <ObjectNumber
+                                            number="{analyticsModel>days_to_expiry}" unit="d"
+                                            state="{path:'analyticsModel>days_to_expiry', formatter:'.formatDaysState'}"
+                                            textAlign="Center" />
+                                        <VBox alignItems="Center">
+                                            <ProgressIndicator
+                                                percentValue="{analyticsModel>risk_score}"
+                                                displayValue="{analyticsModel>risk_score}"
+                                                state="{path:'analyticsModel>risk_level', formatter:'.formatter.riskStateColor'}"
+                                                width="85px" />
+                                        </VBox>
+                                        <ObjectStatus
+                                            text="{analyticsModel>risk_level}"
+                                            state="{path:'analyticsModel>risk_level', formatter:'.formatter.riskStateColor'}"
+                                            icon="{path:'analyticsModel>risk_level', formatter:'.formatter.riskIcon'}"
+                                            inverted="true" />
+                                        <HBox alignItems="Center">
+                                            <core:Icon
+                                                src="{path:'analyticsModel>recommended_action', formatter:'.formatter.actionIcon'}"
+                                                color="#006DBE" size="0.9rem" class="sapUiTinyMarginEnd" />
+                                            <Text text="{analyticsModel>recommended_action}" />
+                                        </HBox>
+                                        <ObjectStatus
+                                            text="{path:'analyticsModel>estimated_loss_inr', formatter:'.formatter.formatInr'}"
+                                            state="Error" />
+                                        <Button
+                                            icon="sap-icon://slim-arrow-right"
+                                            type="Transparent"
+                                            tooltip="View batch detail"
+                                            press="onGoToBatch">
+                                            <customData>
+                                                <core:CustomData key="batchId" value="{analyticsModel>batch_id}" />
+                                            </customData>
+                                        </Button>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </content>
+                </Panel>
+
+                <!-- ── SUPPLIER SCORECARD TAB ── -->
+                <VBox id="supplierTab" visible="false">
+                    <Panel expandable="false" class="shelfsense-card sapUiSmallMarginBottom">
+                        <headerToolbar>
+                            <Toolbar style="background:#f8fafc;min-height:2.5rem">
+                                <core:Icon src="sap-icon://supplier" color="#2563eb" class="sapUiSmallMarginEnd" />
+                                <Title text="Supplier Performance Scorecard" level="H5" />
+                            </Toolbar>
+                        </headerToolbar>
+                        <content>
+                            <Table id="supplierTable" items="{analyticsModel>/suppliers}"
+                                alternateRowColors="true" class="shelfsense-table">
+                                <columns>
+                                    <Column><Text text="Supplier ID" /></Column>
+                                    <Column width="6rem" hAlign="Center"><Text text="Grade" /></Column>
+                                    <Column width="7rem" hAlign="Center"><Text text="Score" /></Column>
+                                    <Column width="6rem" hAlign="Center"><Text text="Batches" /></Column>
+                                    <Column width="7rem" hAlign="Center"><Text text="SLA Breaches" /></Column>
+                                    <Column width="7rem" hAlign="Center"><Text text="Cold Breaches" /></Column>
+                                    <Column width="9rem" hAlign="End"><Text text="Total Loss (₹)" /></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{analyticsModel>supplier_id}"
+                                                style="font-family:monospace;font-weight:600" />
+                                            <ObjectStatus
+                                                text="{analyticsModel>grade}"
+                                                state="{path:'analyticsModel>grade', formatter:'.formatGrade'}"
+                                                inverted="true" />
+                                            <VBox alignItems="Center">
+                                                <Text text="{analyticsModel>supplier_score}"
+                                                    style="font-weight:700" />
+                                                <ProgressIndicator
+                                                    percentValue="{analyticsModel>supplier_score}"
+                                                    state="{path:'analyticsModel>supplier_score', formatter:'.formatSupplierState'}"
+                                                    width="70px" />
+                                            </VBox>
+                                            <Text text="{analyticsModel>total_batches}" textAlign="Center" />
+                                            <ObjectStatus
+                                                text="{analyticsModel>sla_breaches}"
+                                                state="{= ${analyticsModel>sla_breaches} > 0 ? 'Error' : 'Success'}" />
+                                            <ObjectStatus
+                                                text="{analyticsModel>cold_breaches}"
+                                                state="{= ${analyticsModel>cold_breaches} > 0 ? 'Error' : 'Success'}" />
+                                            <ObjectStatus
+                                                text="{path:'analyticsModel>total_loss_inr', formatter:'.formatter.formatInr'}"
+                                                state="Error" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </VBox>
+
+                <!-- ── EXPIRY CALENDAR TAB ── -->
+                <VBox id="calendarTab" visible="false">
+                    <Panel expandable="false" class="shelfsense-card sapUiSmallMarginBottom">
+                        <headerToolbar>
+                            <Toolbar style="background:#f8fafc;min-height:2.5rem">
+                                <core:Icon src="sap-icon://appointment-2" color="#2563eb" class="sapUiSmallMarginEnd" />
+                                <Title text="Expiry Calendar — Next 14 Days" level="H5" />
+                            </Toolbar>
+                        </headerToolbar>
+                        <content>
+                            <VBox id="calendarContainer" class="sapUiSmallMargin" />
+                        </content>
+                    </Panel>
+                </VBox>
+
+                <!-- ── OVERRIDE PATTERNS TAB ── -->
+                <VBox id="overridesTab" visible="false">
+                    <Panel expandable="false" class="shelfsense-card sapUiSmallMarginBottom">
+                        <headerToolbar>
+                            <Toolbar style="background:#f8fafc;min-height:2.5rem">
+                                <core:Icon src="sap-icon://edit" color="#ea580c" class="sapUiSmallMarginEnd" />
+                                <Title text="Override Pattern Analysis" level="H5" />
+                                <ToolbarSpacer />
+                                <Text id="overrideTotalText" text="" style="color:#64748b;font-size:0.82rem" />
+                            </Toolbar>
+                        </headerToolbar>
+                        <content>
+                            <VBox class="sapUiSmallMargin">
+                                <MessageStrip id="overrideInsight" text="" type="Warning"
+                                    showIcon="true" visible="false" class="sapUiSmallMarginBottom" />
+                                <Table id="overrideTable" items="{analyticsModel>/override_patterns}"
+                                    noDataText="No overrides recorded yet."
+                                    alternateRowColors="true" class="shelfsense-table">
+                                    <columns>
+                                        <Column><Text text="AI Recommended" /></Column>
+                                        <Column width="2rem" hAlign="Center"><Text text="" /></Column>
+                                        <Column><Text text="Manager Changed To" /></Column>
+                                        <Column width="7rem" hAlign="Center"><Text text="Times" /></Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <HBox alignItems="Center">
+                                                    <core:Icon
+                                                        src="{path:'analyticsModel>from', formatter:'.formatter.actionIcon'}"
+                                                        color="#64748b" size="0.9rem" class="sapUiTinyMarginEnd" />
+                                                    <Text text="{analyticsModel>from}" />
+                                                </HBox>
+                                                <core:Icon src="sap-icon://slim-arrow-right" color="#94a3b8" />
+                                                <HBox alignItems="Center">
+                                                    <core:Icon
+                                                        src="{path:'analyticsModel>to', formatter:'.formatter.actionIcon'}"
+                                                        color="#2563eb" size="0.9rem" class="sapUiTinyMarginEnd" />
+                                                    <Text text="{analyticsModel>to}" style="font-weight:600;color:#2563eb" />
+                                                </HBox>
+                                                <ObjectStatus
+                                                    text="{analyticsModel>count} times"
+                                                    state="Warning" inverted="true" />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </VBox>
+                        </content>
+                    </Panel>
+                </VBox>
+
+            </VBox>
+        </f:content>
+
+        <!-- FOOTER -->
+        <f:footer>
+            <OverflowToolbar>
+                <core:Icon src="sap-icon://bar-chart" color="#7fb4d8" class="sapUiSmallMarginEnd" />
+                <Text text="ShelfSense Analytics — FreshMart Koramangala" />
+                <ToolbarSpacer />
+                <Button text="Back to Dashboard" icon="sap-icon://home"
+                    type="Transparent" press="onNavBack" class="shelfsense-header-btn" />
+            </OverflowToolbar>
+        </f:footer>
+
+    </f:DynamicPage>
+</mvc:View>

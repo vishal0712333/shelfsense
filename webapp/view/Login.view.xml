@@ -1,0 +1,106 @@
+<mvc:View
+    controllerName="expiry.app.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <Page showHeader="false" class="shelfsense-login-page">
+        <content>
+            <FlexBox
+                height="100%"
+                alignItems="Center"
+                justifyContent="Center"
+                class="shelfsense-login-outer">
+
+                <VBox width="22rem" class="shelfsense-login-card">
+
+                    <!-- Logo + App Name -->
+                    <VBox alignItems="Center" class="sapUiMediumMarginBottom">
+                        <FlexBox alignItems="Center" justifyContent="Center"
+                            class="shelfsense-login-logo-circle sapUiSmallMarginBottom">
+                            <core:Icon src="sap-icon://shelf" size="2.2rem" color="#ffffff" />
+                        </FlexBox>
+                        <Title text="ShelfSense" level="H1"
+                            style="font-size:1.6rem;font-weight:700;color:#1a3a5c;letter-spacing:-0.5px" />
+                        <Text text="AI Expiry Intelligence"
+                            style="color:#6b7c93;font-size:0.85rem;margin-top:0.2rem" />
+                    </VBox>
+
+                    <!-- Store badge -->
+                    <HBox justifyContent="Center" class="sapUiSmallMarginBottom">
+                        <ObjectStatus
+                            text="FreshMart Koramangala · Bengaluru"
+                            icon="sap-icon://location"
+                            state="Information"
+                            style="font-size:0.8rem" />
+                    </HBox>
+
+                    <core:HTML content="&lt;hr style='border:none;border-top:1px solid #e8edf2;margin:0.5rem 0 1.2rem'/&gt;" />
+
+                    <!-- Login Form -->
+                    <VBox class="sapUiSmallMarginBottom">
+                        <Label text="Employee ID" required="true"
+                            style="font-weight:600;color:#374151;font-size:0.82rem" />
+                        <Input
+                            id="empIdInput"
+                            placeholder="e.g. EMP-1042"
+                            value="{loginModel>/empId}"
+                            valueLiveUpdate="true"
+                            submit="onLogin"
+                            class="sapUiTinyMarginTop shelfsense-login-input" />
+                    </VBox>
+
+                    <VBox class="sapUiMediumMarginBottom">
+                        <Label text="PIN" required="true"
+                            style="font-weight:600;color:#374151;font-size:0.82rem" />
+                        <Input
+                            id="pinInput"
+                            type="Password"
+                            placeholder="4-digit PIN"
+                            maxLength="4"
+                            value="{loginModel>/pin}"
+                            valueLiveUpdate="true"
+                            submit="onLogin"
+                            class="sapUiTinyMarginTop shelfsense-login-input" />
+                    </VBox>
+
+                    <!-- Error message -->
+                    <MessageStrip
+                        id="loginError"
+                        text="Invalid Employee ID or PIN. Please try again."
+                        type="Error"
+                        showCloseButton="false"
+                        visible="false"
+                        class="sapUiSmallMarginBottom" />
+
+                    <!-- Login Button -->
+                    <Button
+                        id="loginBtn"
+                        text="Sign In"
+                        type="Emphasized"
+                        icon="sap-icon://log"
+                        width="100%"
+                        press="onLogin"
+                        class="shelfsense-login-btn" />
+
+                    <!-- Demo hint -->
+                    <VBox alignItems="Center" class="sapUiSmallMarginTop">
+                        <Text text="Demo: EMP-1042 · PIN 1234"
+                            style="font-size:0.75rem;color:#aab4c0" />
+                    </VBox>
+
+                </VBox>
+            </FlexBox>
+        </content>
+
+        <footer>
+            <Bar>
+                <contentMiddle>
+                    <Text text="ShelfSense v1.0  ·  FreshMart Retail Systems  ·  Powered by SAP UI5"
+                        style="font-size:0.75rem;color:#aab4c0" />
+                </contentMiddle>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

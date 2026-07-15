@@ -1,0 +1,195 @@
+<mvc:View
+    controllerName="expiry.app.controller.History"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f">
+
+    <f:DynamicPage id="historyPage" headerExpanded="false" toggleHeaderOnTitleClick="false" showFooter="true">
+
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox alignItems="Center">
+                        <Button icon="sap-icon://nav-back" type="Transparent" press="onNavBack"
+                            class="shelfsense-header-btn sapUiTinyMarginEnd" tooltip="Back to Dashboard" />
+                        <VBox justifyContent="Center" alignItems="Center"
+                            class="shelfsense-logo-box sapUiSmallMarginEnd">
+                            <core:Icon src="sap-icon://history" size="1rem" color="#ffffff" />
+                        </VBox>
+                        <VBox justifyContent="Center">
+                            <HBox alignItems="Center">
+                                <Text text="Approval History" class="shelfsense-appname" />
+                                <Text text="All actions taken" class="shelfsense-apptag" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </f:heading>
+                <f:content>
+                    <HBox justifyContent="Center" alignItems="Center" width="100%">
+                        <VBox alignItems="Center" justifyContent="Center"
+                            class="shelfsense-store-center-box">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://location" size="0.8rem"
+                                    color="#2563eb" class="sapUiTinyMarginEnd" />
+                                <Text text="FreshMart Koramangala · Bengaluru"
+                                    class="shelfsense-store-center" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </f:content>
+                <f:actions>
+                    <Button icon="sap-icon://refresh" text="Refresh" press="onRefresh"
+                        class="shelfsense-header-btn" type="Transparent" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox class="sapUiSmallMarginBeginEnd">
+
+                <!-- Summary strip -->
+                <HBox class="sapUiSmallMarginBottom sapUiSmallMarginTop" alignItems="Center">
+                    <ObjectStatus id="totalCount" text="0 records" icon="sap-icon://activity-individual"
+                        state="Information" class="sapUiSmallMarginEnd" />
+                    <ObjectStatus id="approvedCount" text="" icon="sap-icon://accept"
+                        state="Success" class="sapUiSmallMarginEnd" />
+                    <ObjectStatus id="overrideCount" text="" icon="sap-icon://edit"
+                        state="Warning" class="sapUiSmallMarginEnd" />
+                    <ObjectStatus id="donationCount" text="" icon="sap-icon://heart"
+                        state="None" />
+                    <ToolbarSpacer />
+                    <!-- Filter by status -->
+                    <Button text="Export CSV" icon="sap-icon://download"
+                        type="Transparent" press="onExportCsv"
+                        class="sapUiSmallMarginEnd" tooltip="Download history as CSV" />
+                    <SegmentedButton id="statusFilter" selectionChange="onStatusFilter"
+                        class="sapUiSmallMarginEnd">
+                        <items>
+                            <SegmentedButtonItem key="all"        text="All" />
+                            <SegmentedButtonItem key="approved"   text="Approved" />
+                            <SegmentedButtonItem key="overridden" text="Override" />
+                            <SegmentedButtonItem key="donation"   text="Donation" />
+                        </items>
+                    </SegmentedButton>
+                    <SearchField id="historySearch" placeholder="Search batch, product..."
+                        width="14rem" search="onSearch" liveChange="onSearch" />
+                </HBox>
+
+                <!-- History Table -->
+                <Table
+                    id="historyTable"
+                    items="{historyModel>/history}"
+                    growing="true"
+                    growingThreshold="20"
+                    alternateRowColors="true"
+                    sticky="ColumnHeaders"
+                    noDataText="No approvals recorded yet."
+                    class="shelfsense-table">
+
+                    <headerToolbar>
+                        <Toolbar style="background:#f0f4f8">
+                            <Title text="Action Log" level="H4" />
+                            <ToolbarSpacer />
+                            <Text id="historyCountText" text="" style="color:#666;font-size:0.8rem" />
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="9rem"><Text text="Date &amp; Time" /></Column>
+                        <Column width="6.5rem"><Text text="Batch ID" /></Column>
+                        <Column><Text text="Product" /></Column>
+                        <Column width="9rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Category" /></Column>
+                        <Column><Text text="Action Taken" /></Column>
+                        <Column width="8rem" hAlign="Center"><Text text="Status" /></Column>
+                        <Column width="9rem" minScreenWidth="Desktop" demandPopin="true"><Text text="Approved By" /></Column>
+                        <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Notes / Details" /></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem type="Inactive">
+                            <cells>
+
+                                <!-- Timestamp -->
+                                <VBox>
+                                    <Text text="{path:'historyModel>timestamp', formatter:'.formatDate'}"
+                                        style="font-size:0.82rem;font-weight:500" />
+                                    <Text text="{path:'historyModel>timestamp', formatter:'.formatTime'}"
+                                        style="font-size:0.75rem;color:#999" />
+                                </VBox>
+
+                                <!-- Batch ID -->
+                                <Text text="{historyModel>batch_id}"
+                                    style="font-family:monospace;font-size:0.78rem;color:#555" />
+
+                                <!-- Product -->
+                                <Text text="{historyModel>product_name}" style="font-weight:600" />
+
+                                <!-- Category -->
+                                <ObjectStatus text="{historyModel>category}"
+                                    state="Information" icon="sap-icon://tag" />
+
+                                <!-- Action -->
+                                <HBox alignItems="Center">
+                                    <core:Icon
+                                        src="{path:'historyModel>action', formatter:'.formatter.actionIcon'}"
+                                        color="#006DBE" size="0.9rem" class="sapUiTinyMarginEnd" />
+                                    <VBox>
+                                        <Text text="{historyModel>action}" style="font-weight:500" />
+                                        <Text text="{path:'historyModel>original_action', formatter:'.formatOriginal'}"
+                                            style="font-size:0.75rem;color:#e67e00" />
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Status badge -->
+                                <ObjectStatus
+                                    text="{path:'historyModel>status', formatter:'.formatStatus'}"
+                                    state="{path:'historyModel>status', formatter:'.formatStatusState'}"
+                                    inverted="true" />
+
+                                <!-- Approved by -->
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://employee" size="0.8rem"
+                                        color="#666" class="sapUiTinyMarginEnd" />
+                                    <Text text="{historyModel>approved_by}"
+                                        style="font-size:0.82rem;color:#444" />
+                                </HBox>
+
+                                <!-- Notes / donation details -->
+                                <VBox>
+                                    <Text text="{historyModel>note}"
+                                        style="font-size:0.8rem;color:#666" wrapping="true" />
+                                    <Text text="{path:'historyModel>partner_name', formatter:'.formatPartner'}"
+                                        style="font-size:0.76rem;color:#107e3e" />
+                                    <Text text="{path:'historyModel>override_reason', formatter:'.formatOverride'}"
+                                        style="font-size:0.76rem;color:#e67e00" wrapping="true" />
+                                </VBox>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                    <noData>
+                        <IllustratedMessage
+                            illustrationType="sapIllus-NoData"
+                            title="No history yet"
+                            description="Approve a batch action from the dashboard to see it here." />
+                    </noData>
+                </Table>
+
+            </VBox>
+        </f:content>
+
+        <f:footer>
+            <OverflowToolbar>
+                <core:Icon src="sap-icon://history" color="#7fb4d8" class="sapUiSmallMarginEnd" />
+                <Text id="historyFooter" text="Approval History — FreshMart Koramangala" />
+                <ToolbarSpacer />
+                <Button text="Back to Dashboard" icon="sap-icon://home"
+                    type="Transparent" press="onNavBack" class="shelfsense-header-btn" />
+            </OverflowToolbar>
+        </f:footer>
+
+    </f:DynamicPage>
+</mvc:View>

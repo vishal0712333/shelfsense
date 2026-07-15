@@ -1,0 +1,98 @@
+<mvc:View
+    controllerName="expiry.app.controller.Compare"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f">
+
+    <f:DynamicPage id="comparePage" headerExpanded="false" showFooter="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox alignItems="Center">
+                        <Button icon="sap-icon://nav-back" type="Transparent" press="onNavBack"
+                            class="shelfsense-header-btn sapUiTinyMarginEnd" />
+                        <VBox justifyContent="Center" alignItems="Center"
+                            class="shelfsense-logo-box sapUiSmallMarginEnd">
+                            <core:Icon src="sap-icon://compare" size="1rem" color="#ffffff" />
+                        </VBox>
+                        <VBox justifyContent="Center">
+                            <Text text="Batch Comparison" class="shelfsense-appname" />
+                            <Text text="Side-by-side risk analysis" class="shelfsense-apptag" />
+                        </VBox>
+                    </HBox>
+                </f:heading>
+                <f:content>
+                    <HBox justifyContent="Center" alignItems="Center" width="100%">
+                        <VBox alignItems="Center" justifyContent="Center" class="shelfsense-store-center-box">
+                            <HBox alignItems="Center">
+                                <core:Icon src="sap-icon://location" size="0.8rem"
+                                    color="#2563eb" class="sapUiTinyMarginEnd" />
+                                <Text text="FreshMart Koramangala · Bengaluru" class="shelfsense-store-center" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </f:content>
+                <f:actions>
+                    <Button icon="sap-icon://refresh" text="Refresh" press="onRefresh"
+                        class="shelfsense-header-btn" type="Transparent" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox class="sapUiSmallMarginBeginEnd">
+
+                <!-- Batch selector -->
+                <Panel expandable="false" class="shelfsense-card sapUiSmallMarginBottom">
+                    <headerToolbar>
+                        <Toolbar style="background:#f8fafc;min-height:2.5rem">
+                            <core:Icon src="sap-icon://filter" color="#2563eb" class="sapUiSmallMarginEnd" />
+                            <Title text="Select Batches to Compare (up to 3)" level="H5" />
+                            <ToolbarSpacer />
+                            <Button text="Compare" icon="sap-icon://compare" type="Emphasized"
+                                press="onCompare" />
+                        </Toolbar>
+                    </headerToolbar>
+                    <content>
+                        <HBox wrap="Wrap" class="sapUiSmallMargin">
+                            <VBox class="sapUiSmallMarginEnd" style="min-width:200px">
+                                <Label text="Batch 1" design="Bold" class="sapUiTinyMarginBottom" />
+                                <Select id="sel1" width="200px">
+                                    <items><core:Item key="" text="— Select —" /></items>
+                                </Select>
+                            </VBox>
+                            <VBox class="sapUiSmallMarginEnd" style="min-width:200px">
+                                <Label text="Batch 2" design="Bold" class="sapUiTinyMarginBottom" />
+                                <Select id="sel2" width="200px">
+                                    <items><core:Item key="" text="— Select —" /></items>
+                                </Select>
+                            </VBox>
+                            <VBox style="min-width:200px">
+                                <Label text="Batch 3 (optional)" class="sapUiTinyMarginBottom" />
+                                <Select id="sel3" width="200px">
+                                    <items><core:Item key="" text="— None —" /></items>
+                                </Select>
+                            </VBox>
+                        </HBox>
+                    </content>
+                </Panel>
+
+                <!-- Comparison grid -->
+                <VBox id="compareGrid" />
+
+            </VBox>
+        </f:content>
+
+        <f:footer>
+            <OverflowToolbar>
+                <core:Icon src="sap-icon://compare" color="#2563eb" class="sapUiSmallMarginEnd" />
+                <Text text="Batch Comparison — ShelfSense" />
+                <ToolbarSpacer />
+                <Button text="Back to Dashboard" icon="sap-icon://home"
+                    type="Transparent" press="onNavBack" class="shelfsense-header-btn" />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

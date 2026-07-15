@@ -1,0 +1,12 @@
+{
+  "name": "shelfsense-expiry-app",
+  "version": "1.0.0",
+  "description": "ShelfSense — AI Expiry Stock Prioritization for Store Managers",
+  "scripts": {
+    "start": "ui5 serve",
+    "build": "ui5 build"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.0.0"
+  }
+}

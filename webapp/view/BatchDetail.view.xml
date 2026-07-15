@@ -1,0 +1,403 @@
+<mvc:View
+    controllerName="expiry.app.controller.BatchDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:fl="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:uxap="sap.uxap">
+
+    <uxap:ObjectPageLayout
+        id="detailObjPage"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        toggleHeaderOnTitleClick="true"
+        showHeaderContent="true"
+        useIconTabBar="false"
+        upperCaseAnchorBar="false">
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:navigationActions>
+                    <Button icon="sap-icon://nav-back" tooltip="Back to Dashboard"
+                        press="onNavBack" type="Transparent" />
+                </uxap:navigationActions>
+                <uxap:expandedHeading>
+                    <VBox>
+                        <Title id="productTitleExpanded" text="" level="H2" class="ss-obj-title" />
+                        <Text id="batchIdText" text="" class="ss-obj-subtitle" />
+                    </VBox>
+                </uxap:expandedHeading>
+                <uxap:snappedHeading>
+                    <HBox alignItems="Center">
+                        <Title id="productTitleSnapped" text="" level="H4" class="ss-obj-title" />
+                        <ObjectStatus id="riskStatusSnapped" text="" state="None"
+                            inverted="true" class="sapUiSmallMarginBegin" />
+                    </HBox>
+                </uxap:snappedHeading>
+                <uxap:heading>
+                    <Title id="productTitle" text="Loading..." level="H2" class="ss-obj-title" />
+                </uxap:heading>
+                <uxap:actions>
+                    <Button id="prevBatchBtn" icon="sap-icon://slim-arrow-left" text="Prev"
+                        press="onPrevBatch" type="Transparent" class="sapUiTinyMarginEnd" />
+                    <Button id="nextBatchBtn" icon="sap-icon://slim-arrow-right" text="Next"
+                        press="onNextBatch" type="Transparent" iconFirst="false" class="sapUiTinyMarginEnd" />
+                    <Text id="batchPositionText" text="" class="ss-nav-position" />
+                    <ObjectStatus id="riskStatus" text="" state="None" inverted="true"
+                        class="ss-risk-badge-header" />
+                </uxap:actions>
+                <uxap:snappedTitleOnMobile>
+                    <Title text="Batch Detail" level="H4" />
+                </uxap:snappedTitleOnMobile>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent>
+            <VBox width="100%">
+
+                <MessageStrip id="coldChainBanner" text="" type="Error"
+                    showIcon="true" visible="false"
+                    class="sapUiSmallMarginBottom" />
+
+                <HBox wrap="Wrap" alignItems="Stretch" class="sapUiSmallMarginBottom">
+
+                    <VBox class="ss-header-kpi-card sapUiSmallMarginEnd">
+                        <Text text="AI RISK SCORE" class="ss-kpi-label" />
+                        <HBox alignItems="Baseline">
+                            <ObjectStatus id="scoreTitle" text="—" state="None"
+                                class="ss-kpi-score-value" />
+                            <Text text=" / 100" class="ss-kpi-of-100" />
+                        </HBox>
+                        <ProgressIndicator id="riskProgress" percentValue="0"
+                            displayValue="" width="140px"
+                            class="sapUiTinyMarginTop" />
+                    </VBox>
+
+                    <VBox id="deadlineBox" class="ss-header-kpi-card ss-deadline-card sapUiSmallMarginEnd" visible="false">
+                        <Text text="ACT BEFORE" class="ss-kpi-label-red" />
+                        <Text id="deadlineText" text="" class="ss-deadline-value" />
+                        <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                            <core:Icon src="sap-icon://appointment-2" color="#bb0000" size="0.85rem"
+                                class="sapUiTinyMarginEnd" />
+                            <Text text="Action deadline" class="ss-deadline-sub" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox class="ss-header-kpi-card sapUiSmallMarginEnd">
+                        <Text text="URGENCY" class="ss-kpi-label" />
+                        <ObjectStatus id="urgencyStatus" text="—" state="None" inverted="true"
+                            class="sapUiSmallMarginTop" />
+                        <Text text="Action window" class="ss-kpi-sub sapUiTinyMarginTop" />
+                    </VBox>
+
+                    <VBox class="ss-header-kpi-card">
+                        <Text text="SELL-THROUGH" class="ss-kpi-label" />
+                        <ObjectStatus id="sellThroughKpi" text="—" state="None"
+                            class="ss-kpi-pct-value sapUiTinyMarginTop" />
+                        <Text text="projected" class="ss-kpi-sub sapUiTinyMarginTop" />
+                    </VBox>
+
+                </HBox>
+            </VBox>
+        </uxap:headerContent>
+
+        <uxap:sections>
+
+            <!-- ── Batch Overview ── -->
+            <uxap:ObjectPageSection id="overviewSection" title="Batch Overview" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="overviewSubSection" title="">
+                        <uxap:blocks>
+                            <l:Grid defaultSpan="XL4 L4 M6 S12">
+                                <l:content>
+
+                                    <VBox class="ss-form-card">
+                                        <HBox alignItems="Center" class="ss-form-card-header">
+                                            <core:Icon src="sap-icon://appointment-2" color="#0070f2" size="1rem" class="sapUiTinyMarginEnd" />
+                                            <Title text="Expiry Info" level="H5" class="ss-card-title" />
+                                        </HBox>
+                                        <fl:SimpleForm editable="false" layout="ResponsiveGridLayout"
+                                            labelSpanXL="6" labelSpanL="6" labelSpanM="5" labelSpanS="12"
+                                            emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                                            columnsXL="1" columnsL="1" columnsM="1">
+                                            <fl:content>
+                                                <Label text="Expiry Date" />
+                                                <Text id="expiryDate" text="—" class="ss-form-value-bold" />
+                                                <Label text="Days Remaining" />
+                                                <ObjectStatus id="daysStatus" text="—" state="None" />
+                                                <Label text="Delivery Date" />
+                                                <Text id="deliveryDate" text="—" />
+                                                <Label text="Supplier SLA" />
+                                                <Text id="supplierSla" text="—" />
+                                                <Label text="Avg Temp (°C)" />
+                                                <ObjectStatus id="tempStatus" text="—" state="None" />
+                                            </fl:content>
+                                        </fl:SimpleForm>
+                                    </VBox>
+
+                                    <VBox class="ss-form-card">
+                                        <HBox alignItems="Center" class="ss-form-card-header">
+                                            <core:Icon src="sap-icon://inventory" color="#0070f2" size="1rem" class="sapUiTinyMarginEnd" />
+                                            <Title text="Stock Info" level="H5" class="ss-card-title" />
+                                        </HBox>
+                                        <fl:SimpleForm editable="false" layout="ResponsiveGridLayout"
+                                            labelSpanXL="6" labelSpanL="6" labelSpanM="5" labelSpanS="12"
+                                            emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                                            columnsXL="1" columnsL="1" columnsM="1">
+                                            <fl:content>
+                                                <Label text="Current Stock" />
+                                                <Text id="stockQty" text="—" class="ss-form-value-bold" />
+                                                <Label text="Avg Daily Sales" />
+                                                <Text id="avgSales" text="—" />
+                                                <Label text="Projected Sold" />
+                                                <ObjectStatus id="projSold" text="—" state="Success" />
+                                                <Label text="Units at Risk" />
+                                                <ObjectStatus id="unitsAtRisk" text="—" state="Error" inverted="true" />
+                                            </fl:content>
+                                        </fl:SimpleForm>
+                                    </VBox>
+
+                                    <VBox class="ss-form-card">
+                                        <HBox alignItems="Center" class="ss-form-card-header">
+                                            <core:Icon src="sap-icon://money-bills" color="#0070f2" size="1rem" class="sapUiTinyMarginEnd" />
+                                            <Title text="Financial Impact" level="H5" class="ss-card-title" />
+                                        </HBox>
+                                        <fl:SimpleForm editable="false" layout="ResponsiveGridLayout"
+                                            labelSpanXL="6" labelSpanL="6" labelSpanM="5" labelSpanS="12"
+                                            emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                                            columnsXL="1" columnsL="1" columnsM="1">
+                                            <fl:content>
+                                                <Label text="Cost Price" />
+                                                <Text id="costPrice" text="—" />
+                                                <Label text="Retail Price" />
+                                                <Text id="retailPrice" text="—" />
+                                                <Label text="Estimated Loss" />
+                                                <ObjectStatus id="estimatedLoss" text="—" state="Error" inverted="true" />
+                                            </fl:content>
+                                        </fl:SimpleForm>
+                                        <VBox id="donationFinanceBox" visible="false" class="ss-insight-box ss-insight-green">
+                                            <Text text="If you donate instead of wasting:" class="ss-insight-heading-green" />
+                                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginBottom">
+                                                <Text text="Cost saved" class="ss-insight-row-label" />
+                                                <Text id="donSaveCost" text="—" class="ss-insight-value-green" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginBottom">
+                                                <Text text="Tax benefit (~25%)" class="ss-insight-row-label" />
+                                                <Text id="donTaxSaving" text="—" class="ss-insight-value-green" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween" class="ss-insight-total-row">
+                                                <Text text="Total benefit vs wasting" class="ss-insight-total-label" />
+                                                <Text id="donTotalBenefit" text="—" class="ss-insight-total-value" />
+                                            </HBox>
+                                        </VBox>
+                                        <VBox id="pricingCurveBox" visible="false" class="ss-insight-box ss-insight-blue">
+                                            <Text text="Suggested price reduction schedule:" class="ss-insight-heading-blue" />
+                                            <VBox id="pricingCurveRows" />
+                                        </VBox>
+                                    </VBox>
+
+                                </l:content>
+                            </l:Grid>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ── AI Recommendation ── -->
+            <uxap:ObjectPageSection id="aiSection" title="AI Recommendation" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="aiSubSection" title="">
+                        <uxap:blocks>
+                            <VBox width="100%">
+
+                                <HBox alignItems="Center" class="ss-ai-recommendation-card sapUiMediumMarginBottom">
+                                    <VBox alignItems="Center" justifyContent="Center"
+                                        class="ss-ai-icon-circle sapUiSmallMarginEnd">
+                                        <core:Icon id="actionIcon" src="sap-icon://action" size="1.8rem" color="#0057b8" />
+                                    </VBox>
+                                    <VBox>
+                                        <Title id="actionTitle" text="—" level="H3" class="ss-ai-action-title" />
+                                        <Text id="actionReason" text="—" class="ss-ai-action-reason"
+                                            wrapping="true" />
+                                    </VBox>
+                                </HBox>
+
+                                <Panel expandable="true" expanded="false"
+                                    headerText="Why not other actions?"
+                                    class="ss-panel-soft sapUiSmallMarginBottom">
+                                    <content>
+                                        <VBox id="alternativesList" class="sapUiSmallMargin" />
+                                    </content>
+                                </Panel>
+
+                                <VBox id="loyaltyPanel" visible="false" class="ss-loyalty-card sapUiSmallMarginBottom">
+                                    <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                        <core:Icon src="sap-icon://customer-and-contacts" color="#6b21a8" size="1rem" class="sapUiTinyMarginEnd" />
+                                        <Title text="Loyalty App Push — Preview" level="H5" class="ss-loyalty-title" />
+                                    </HBox>
+                                    <VBox class="ss-push-preview">
+                                        <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                            <core:Icon src="sap-icon://shelf" size="0.85rem" color="#6b21a8" class="sapUiTinyMarginEnd" />
+                                            <Text text="FreshMart · now" class="ss-push-from" />
+                                        </HBox>
+                                        <Text id="pushTitle" text="" class="ss-push-title" />
+                                        <Text id="pushBody" text="" class="ss-push-body" wrapping="true" />
+                                        <HBox class="sapUiTinyMarginTop" alignItems="Center">
+                                            <core:Icon src="sap-icon://person-placeholder" size="0.75rem" color="#6b21a8" class="sapUiTinyMarginEnd" />
+                                            <Text id="pushAudience" text="" class="ss-push-audience" />
+                                        </HBox>
+                                    </VBox>
+                                    <Text text="Approving will log this push notification for execution via the loyalty platform."
+                                        class="ss-push-note" />
+                                </VBox>
+
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ── Score Breakdown ── -->
+            <uxap:ObjectPageSection id="scoreSection" title="Score Breakdown" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="scoreSubSection" title="">
+                        <uxap:blocks>
+                            <VBox width="100%">
+                                <HBox justifyContent="End" class="sapUiTinyMarginBottom">
+                                    <Text id="scoreFormulaText" text="" class="ss-formula-text" />
+                                </HBox>
+                                <l:Grid defaultSpan="XL6 L6 M12 S12">
+                                    <l:content>
+                                        <VBox class="ss-breakdown-card sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon src="sap-icon://appointment-2" color="#e76500" size="1rem" class="sapUiTinyMarginEnd" />
+                                                    <Text text="Days to Expiry" class="ss-breakdown-label" />
+                                                </HBox>
+                                                <Text text="45% weight" class="ss-breakdown-weight" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+                                                <Text text="Sub-score" class="ss-breakdown-sub" />
+                                                <ObjectStatus id="daysSubScore" text="—" state="None" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween">
+                                                <Text text="Contribution" class="ss-breakdown-sub" />
+                                                <Text id="daysContribution" text="—" class="ss-contrib-orange" />
+                                            </HBox>
+                                            <ProgressIndicator id="daysBreakdownBar" percentValue="0"
+                                                width="100%" state="Warning" displayValue=""
+                                                class="sapUiTinyMarginTop" />
+                                        </VBox>
+                                        <VBox class="ss-breakdown-card sapUiSmallMarginBottom">
+                                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon src="sap-icon://sales-order" color="#0070f2" size="1rem" class="sapUiTinyMarginEnd" />
+                                                    <Text text="Sell-Through Gap" class="ss-breakdown-label" />
+                                                </HBox>
+                                                <Text text="35% weight" class="ss-breakdown-weight" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+                                                <Text text="Sub-score" class="ss-breakdown-sub" />
+                                                <ObjectStatus id="sellSubScore" text="—" state="None" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween">
+                                                <Text text="Contribution" class="ss-breakdown-sub" />
+                                                <Text id="sellContribution" text="—" class="ss-contrib-blue" />
+                                            </HBox>
+                                            <ProgressIndicator id="sellBreakdownBar" percentValue="0"
+                                                width="100%" state="None" displayValue=""
+                                                class="sapUiTinyMarginTop" />
+                                        </VBox>
+                                        <VBox class="ss-breakdown-card sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon src="sap-icon://temperature" color="#bb0000" size="1rem" class="sapUiTinyMarginEnd" />
+                                                    <Text text="Cold Chain" class="ss-breakdown-label" />
+                                                </HBox>
+                                                <Text text="12% weight" class="ss-breakdown-weight" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+                                                <Text text="Sub-score" class="ss-breakdown-sub" />
+                                                <ObjectStatus id="coldSubScore" text="—" state="None" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween">
+                                                <Text text="Contribution" class="ss-breakdown-sub" />
+                                                <Text id="coldContribution" text="—" class="ss-contrib-red" />
+                                            </HBox>
+                                            <ProgressIndicator id="coldBreakdownBar" percentValue="0"
+                                                width="100%" state="Error" displayValue=""
+                                                class="sapUiTinyMarginTop" />
+                                        </VBox>
+                                        <VBox class="ss-breakdown-card sapUiSmallMarginBottom">
+                                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon src="sap-icon://supplier" color="#107e3e" size="1rem" class="sapUiTinyMarginEnd" />
+                                                    <Text text="Supplier SLA" class="ss-breakdown-label" />
+                                                </HBox>
+                                                <Text text="8% weight" class="ss-breakdown-weight" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+                                                <Text text="Sub-score" class="ss-breakdown-sub" />
+                                                <ObjectStatus id="slaSubScore" text="—" state="None" />
+                                            </HBox>
+                                            <HBox justifyContent="SpaceBetween">
+                                                <Text text="Contribution" class="ss-breakdown-sub" />
+                                                <Text id="slaContribution" text="—" class="ss-contrib-green" />
+                                            </HBox>
+                                            <ProgressIndicator id="slaBreakdownBar" percentValue="0"
+                                                width="100%" state="Success" displayValue=""
+                                                class="sapUiTinyMarginTop" />
+                                        </VBox>
+                                    </l:content>
+                                </l:Grid>
+                                <MessageStrip id="formulaStrip" text="" type="Information"
+                                    showIcon="true" class="sapUiSmallMarginTop" />
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ── Take Action ── -->
+            <uxap:ObjectPageSection id="actionSection" title="Take Action" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="actionSubSection" title="">
+                        <uxap:blocks>
+                            <VBox width="100%">
+                                <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                    <Text text="Status:" class="ss-status-label sapUiSmallMarginEnd" />
+                                    <ObjectStatus id="batchStatusBadge" text="Pending" state="Warning" inverted="true" />
+                                </HBox>
+                                <HBox wrap="Wrap" class="sapUiSmallMarginBottom">
+                                    <Button id="approveBtn" text="Approve Recommendation"
+                                        type="Accept" icon="sap-icon://accept" press="onApprove"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom" />
+                                    <Button id="overrideBtn" text="Override Action"
+                                        type="Attention" icon="sap-icon://edit" press="onOverride"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom" />
+                                    <Button text="Mark as Waste"
+                                        type="Negative" icon="sap-icon://delete" press="onMarkWaste"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom" />
+                                    <Button text="Print Shelf Label"
+                                        type="Ghost" icon="sap-icon://print" press="onPrintLabel"
+                                        class="sapUiSmallMarginBottom"
+                                        tooltip="Print markdown or donation label for this batch" />
+                                </HBox>
+                                <MessageStrip id="reorderSuggestion" text="" type="Success"
+                                    showIcon="true" visible="false" class="sapUiTinyMarginBottom" />
+                                <Text text="Note: Approving an action logs it and will trigger execution in SAP S/4HANA once connected."
+                                    class="ss-action-note" />
+                                <MessageStrip id="actionConfirmMsg" text="" type="Success"
+                                    showIcon="true" visible="false" class="sapUiSmallMarginTop" />
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+
+    </uxap:ObjectPageLayout>
+</mvc:View>

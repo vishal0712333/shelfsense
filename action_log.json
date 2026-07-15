@@ -1,0 +1,67 @@
+[
+  {
+    "batch_id": "B-1001",
+    "action": "Donation Trigger",
+    "approved_by": "store_manager",
+    "note": "Donated 100 units to Akshaya Patra Foundation",
+    "status": "approved",
+    "timestamp": "2026-07-08T22:15:24.176787"
+  },
+  {
+    "batch_id": "B-1013",
+    "action": "Markdown 40%",
+    "approved_by": "store_manager",
+    "note": "",
+    "status": "approved",
+    "timestamp": "2026-07-08T22:15:38.324154"
+  },
+  {
+    "batch_id": "B-1003",
+    "action": "Markdown 30%",
+    "approved_by": "store_manager",
+    "note": "",
+    "status": "approved",
+    "timestamp": "2026-07-08T22:15:38.387608"
+  },
+  {
+    "batch_id": "B-1030",
+    "original_action": "Supplier Return Flag",
+    "override_action": "Shelf Prioritization",
+    "override_reason": "two different batches",
+    "approved_by": "store_manager",
+    "status": "overridden",
+    "timestamp": "2026-07-08T22:15:57.827533"
+  },
+  {
+    "batch_id": "B-1024",
+    "action": "Waste Log",
+    "approved_by": "store_manager",
+    "note": "Manually marked as waste",
+    "status": "approved",
+    "timestamp": "2026-07-08T22:16:23.695333"
+  },
+  {
+    "batch_id": "B-1006",
+    "action": "Donation Trigger",
+    "approved_by": "store_manager",
+    "note": "Donated 70 units to Akshaya Patra Foundation",
+    "status": "approved",
+    "timestamp": "2026-07-09T09:34:51.622074"
+  },
+  {
+    "batch_id": "B-1011",
+    "action": "Donation Trigger",
+    "approved_by": "store_manager",
+    "note": "Donated 50 units to Feeding India \u00e2\u20ac\u201c KA Chapter",
+    "status": "approved",
+    "timestamp": "2026-07-09T10:27:29.826089"
+  },
+  {
+    "batch_id": "B-1029",
+    "action": "Loyalty App Push",
+    "approved_by": "store_manager",
+    "note": "",
+    "status": "approved",
+    "timestamp": "2026-07-10T22:33:00.853529"
+  }
+]

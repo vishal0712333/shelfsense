@@ -1,0 +1,38 @@
+[
+  {
+    "donation_id": "DON-0001",
+    "batch_id": "B-1001",
+    "partner_id": "CP-001",
+    "partner_name": "Akshaya Patra Foundation",
+    "units_donated": 100,
+    "pickup_time": "2026-07-08T21:44:57.000Z",
+    "notes": "",
+    "approved_by": "store_manager",
+    "status": "scheduled",
+    "timestamp": "2026-07-08T22:15:24.172547"
+  },
+  {
+    "donation_id": "DON-0002",
+    "batch_id": "B-1006",
+    "partner_id": "CP-001",
+    "partner_name": "Akshaya Patra Foundation",
+    "units_donated": 70,
+    "pickup_time": "2026-07-10T04:04:38.000Z",
+    "notes": "",
+    "approved_by": "store_manager",
+    "status": "scheduled",
+    "timestamp": "2026-07-09T09:34:51.618407"
+  },
+  {
+    "donation_id": "DON-0003",
+    "batch_id": "B-1011",
+    "partner_id": "CP-004",
+    "partner_name": "Feeding India \u00e2\u20ac\u201c KA Chapter",
+    "units_donated": 50,
+    "pickup_time": "2026-07-10T05:57:21.000Z",
+    "notes": "",
+    "approved_by": "store_manager",
+    "status": "scheduled",
+    "timestamp": "2026-07-09T10:27:29.822970"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "STORE_042": {
+    "markdown_threshold_score": 65,
+    "transfer_min_days": 3,
+    "replenishment_freeze_days": 7,
+    "enable_loyalty_push": true,
+    "enable_store_transfer": true,
+    "default_markdown_discount": 20,
+    "surge_profiles_enabled": true,
+    "low_footfall_store": false
+  },
+  "STORE_017": {
+    "markdown_threshold_score": 60,
+    "transfer_min_days": 2,
+    "replenishment_freeze_days": 5,
+    "enable_loyalty_push": true,
+    "enable_store_transfer": true,
+    "default_markdown_discount": 25,
+    "surge_profiles_enabled": true,
+    "low_footfall_store": false
+  },
+  "STORE_089": {
+    "markdown_threshold_score": 70,
+    "transfer_min_days": 4,
+    "replenishment_freeze_days": 10,
+    "enable_loyalty_push": false,
+    "enable_store_transfer": true,
+    "default_markdown_discount": 20,
+    "surge_profiles_enabled": false,
+    "low_footfall_store": true
+  },
+  "STORE_005": {
+    "markdown_threshold_score": 55,
+    "transfer_min_days": 2,
+    "replenishment_freeze_days": 4,
+    "enable_loyalty_push": true,
+    "enable_store_transfer": true,
+    "default_markdown_discount": 30,
+    "surge_profiles_enabled": true,
+    "low_footfall_store": false
+  }
+}

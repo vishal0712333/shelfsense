@@ -1,0 +1,76 @@
+{
+    "_version": "1.65.0",
+    "sap.app": {
+        "id": "expiry.app",
+        "type": "application",
+        "title": "ShelfSense — AI Expiry Intelligence",
+        "description": "AI-based Expiry Stock Prioritization for Store Managers",
+        "applicationVersion": { "version": "1.0.0" },
+        "dataSources": {
+            "expiryAPI": {
+                "uri": "http://localhost:5000/api/",
+                "type": "HTTP"
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "expiry.app.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.ui.layout": {},
+                "sap.f": {},
+                "sap.ui.unified": {},
+                "sap.uxap": {}
+            }
+        },
+        "resources": {
+            "css": [{ "uri": "css/style.css" }]
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": { "bundleName": "expiry.app.i18n.i18n" }
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "expiry.app.view",
+                "controlId": "appNav",
+                "controlAggregation": "pages",
+                "async": true
+            },
+            "routes": [
+                { "pattern": "login",                  "name": "login",       "target": "login" },
+                { "pattern": "",                       "name": "dashboard",   "target": "dashboard" },
+                { "pattern": "batch/{batchId}",        "name": "batchDetail", "target": "batchDetail" },
+                { "pattern": "donate/{batchId}",       "name": "donation",    "target": "donation" },
+                { "pattern": "analytics",              "name": "analytics",   "target": "analytics" },
+                { "pattern": "history",                "name": "history",     "target": "history" },
+                { "pattern": "compare",                "name": "compare",     "target": "compare" }
+            ],
+            "targets": {
+                "login":       { "viewName": "Login",        "viewLevel": 0 },
+                "dashboard":   { "viewName": "Main",         "viewLevel": 1 },
+                "batchDetail": { "viewName": "BatchDetail",  "viewLevel": 2 },
+                "donation":    { "viewName": "Donation",     "viewLevel": 3 },
+                "analytics":   { "viewName": "Analytics",    "viewLevel": 2 },
+                "history":     { "viewName": "History",      "viewLevel": 2 },
+                "compare":     { "viewName": "Compare",      "viewLevel": 2 }
+            }
+        }
+    }
+}

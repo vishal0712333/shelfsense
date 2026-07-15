@@ -1,0 +1,569 @@
+/* ═══════════════════════════════════════════════════════
+   ShelfSense — SAP Horizon-aligned Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── SAP Horizon colour tokens (manual) ────────────────
+   --sapShellColor:          #1d2d3e
+   --sapHighlightColor:      #0070f2
+   --sapNegativeColor:       #bb0000
+   --sapCriticalColor:       #e76500
+   --sapPositiveColor:       #107e3e
+   --sapNeutralColor:        #556b8a
+   --sapBaseColor:           #ffffff
+   --sapBackgroundColor:     #f5f6f7
+   --sapList_BorderColor:    #e0e4e9
+   ─────────────────────────────────────────────────────*/
+
+/* ── Global ─────────────────────────────────────────── */
+.sapUiBody {
+    -webkit-font-smoothing: antialiased;
+    background: #f5f6f7 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   SHELL / TOP BAR
+══════════════════════════════════════════════════════ */
+.sapFDynamicPageTitle {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e0e4e9 !important;
+    min-height: 3.5rem !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+}
+
+/* Logo box — shell-style */
+.ss-shell-logo {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #0057b8, #003d82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,61,130,0.35);
+}
+.ss-shell-logo-sm {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #0057b8, #003d82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Store badge in centre of title bar */
+.ss-store-badge {
+    background: #eef3fb;
+    border: 1px solid #c5d5ea;
+    border-radius: 20px;
+    padding: 0.25rem 0.9rem;
+    gap: 0.3rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   HEADER KPI TILES (SAP Generic Tile)
+══════════════════════════════════════════════════════ */
+.sapFDynamicPageHeader {
+    background: #f5f6f7 !important;
+    border-bottom: 1px solid #e0e4e9 !important;
+    padding: 0.75rem 0 0.5rem !important;
+}
+
+.ss-tile.sapMGT {
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e4e9 !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+    width: 100% !important;
+    transition: box-shadow 0.15s, transform 0.1s !important;
+    position: relative;
+    overflow: hidden !important;
+}
+.ss-tile.sapMGT:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12) !important;
+    transform: translateY(-2px) !important;
+    cursor: pointer !important;
+}
+
+/* Coloured top accent line per tile */
+.ss-tile-critical.sapMGT::before,
+.ss-tile-high.sapMGT::before,
+.ss-tile-medium.sapMGT::before,
+.ss-tile-positive.sapMGT::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 10px 10px 0 0;
+}
+.ss-tile-critical.sapMGT::before { background: #bb0000; }
+.ss-tile-high.sapMGT::before     { background: #e76500; }
+.ss-tile-medium.sapMGT::before   { background: #0070f2; }
+.ss-tile-positive.sapMGT::before { background: #107e3e; }
+
+/* Tile header text */
+.ss-tile .sapMGTHdrTxt {
+    font-weight: 700 !important;
+    font-size: 0.72rem !important;
+    color: #556b8a !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+.ss-tile .sapMGTSubHdrTxt {
+    font-size: 0.68rem !important;
+    color: #9baec2 !important;
+}
+
+/* Tile number colour per type */
+.ss-tile-critical .sapMNCValue { color: #bb0000 !important; }
+.ss-tile-high     .sapMNCValue { color: #e76500 !important; }
+.ss-tile-medium   .sapMNCValue { color: #0070f2 !important; }
+.ss-tile-positive .sapMNCValue { color: #107e3e !important; }
+
+/* ══════════════════════════════════════════════════════
+   PAGE BACKGROUND
+══════════════════════════════════════════════════════ */
+.sapFDynamicPageContent {
+    background: #f5f6f7 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   FILTER TOOLBAR
+══════════════════════════════════════════════════════ */
+.ss-filter-toolbar.sapMTB {
+    background: #ffffff !important;
+    border: 1px solid #e0e4e9 !important;
+    border-radius: 8px !important;
+    padding: 0.3rem 0.8rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   MAIN TABLE (List Report style)
+══════════════════════════════════════════════════════ */
+.ss-main-table.sapMList {
+    border-radius: 10px !important;
+    border: 1px solid #e0e4e9 !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05) !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+.ss-main-table .sapMListTblHeaderCell {
+    background: #f5f6f7 !important;
+    font-weight: 700 !important;
+    font-size: 0.7rem !important;
+    color: #556b8a !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    border-bottom: 2px solid #e0e4e9 !important;
+    padding: 0.6rem 0.5rem !important;
+}
+.ss-table-toolbar.sapMTB {
+    background: #f5f6f7 !important;
+    border-bottom: 1px solid #e0e4e9 !important;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 0.5rem 1rem !important;
+}
+.ss-table-toolbar .sapMTitle {
+    font-weight: 700 !important;
+    color: #1d2d3e !important;
+    font-size: 0.9rem !important;
+}
+
+/* Rows */
+.shelfsense-row {
+    border-bottom: 1px solid #f0f2f5 !important;
+    transition: background 0.1s !important;
+}
+.shelfsense-row:hover .sapMListTblCell {
+    background: #eef3fb !important;
+}
+.shelfsense-donation-row .sapMListTblCell {
+    background: #fff8f8 !important;
+}
+.shelfsense-donation-row {
+    border-left: 3px solid #bb0000 !important;
+}
+.shelfsense-donation-row:hover .sapMListTblCell {
+    background: #fee2e2 !important;
+}
+
+/* Risk pills */
+.sapMObjStatusInverted {
+    border-radius: 16px !important;
+    padding: 0.15rem 0.55rem !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+}
+
+/* Escalated chip */
+.shelfsense-escalated-chip.sapMText {
+    font-size: 0.63rem !important;
+    font-weight: 700 !important;
+    color: #bb0000 !important;
+    background: #ffebeb !important;
+    border: 1px solid #f5aeae !important;
+    border-radius: 16px !important;
+    padding: 0.06rem 0.4rem !important;
+    margin-top: 0.15rem !important;
+    display: inline-block !important;
+    letter-spacing: 0.03em !important;
+}
+
+/* Progress bar */
+.sapMPI {
+    height: 7px !important;
+    border-radius: 99px !important;
+    overflow: hidden !important;
+}
+.sapMPI .sapMPIBar { height: 7px !important; border-radius: 99px !important; }
+.sapMPI .sapMPIBarPositive,
+.sapMPI .sapMPIBarNegative,
+.sapMPI .sapMPIBarCritical,
+.sapMPI .sapMPIBarNeutral {
+    height: 7px !important;
+    border-radius: 99px 0 0 99px !important;
+}
+.sapMPI .sapMPIBarRemaining { background: #e0e4e9 !important; }
+
+/* ══════════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════ */
+.ss-footer-toolbar.sapMTB,
+.sapMIBar.sapMFooter-CTX {
+    background: #ffffff !important;
+    border-top: 1px solid #e0e4e9 !important;
+    box-shadow: 0 -1px 4px rgba(0,0,0,0.04) !important;
+}
+.sapMIBar.sapMFooter-CTX .sapMText { color: #556b8a !important; font-size: 0.78rem !important; }
+.sapMIBar.sapMFooter-CTX .sapUiIcon { color: #8696a9 !important; }
+.sapMIBar.sapMFooter-CTX .sapMBtn .sapMBtnContent,
+.sapMIBar.sapMFooter-CTX .sapMBtn .sapUiIcon {
+    color: #556b8a !important; font-size: 0.8rem !important;
+}
+.sapMIBar.sapMFooter-CTX .sapMBtn:hover {
+    background: #eef3fb !important; border-radius: 6px !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   OBJECT PAGE — Header KPI Cards
+══════════════════════════════════════════════════════ */
+.ss-header-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+    padding: 0.75rem 1.1rem;
+    min-width: 9rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.ss-deadline-card {
+    border-color: #f5aeae !important;
+    background: #fff8f8 !important;
+}
+.ss-kpi-label {
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    color: #8696a9 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    margin-bottom: 2px !important;
+}
+.ss-kpi-label-red {
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    color: #bb0000 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    margin-bottom: 2px !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   OBJECT PAGE — Section form cards
+══════════════════════════════════════════════════════ */
+.ss-form-card {
+    background: #ffffff;
+    border: 1px solid #e0e4e9;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.ss-form-card-header {
+    background: #f5f6f7;
+    border-bottom: 1px solid #e0e4e9;
+    padding: 0.55rem 0.85rem;
+    min-height: 2.4rem;
+}
+
+/* Insight boxes inside cards */
+.ss-insight-box {
+    border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+    margin: 0.6rem 0.85rem 0.75rem;
+}
+.ss-insight-green {
+    background: #f0faf3;
+    border: 1px solid #a3d9b1;
+}
+.ss-insight-blue {
+    background: #eef3fb;
+    border: 1px solid #a9c4e8;
+}
+.ss-insight-total-row {
+    border-top: 1px solid #a3d9b1;
+    padding-top: 0.3rem;
+    margin-top: 0.2rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   OBJECT PAGE — AI Recommendation card
+══════════════════════════════════════════════════════ */
+.ss-ai-recommendation-card {
+    background: #eef3fb;
+    border: 1px solid #c5d5ea;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    border-left: 4px solid #0070f2;
+}
+.ss-ai-icon-circle {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: #dce8fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,112,242,0.18);
+}
+
+/* Panel soft style */
+.ss-panel-soft.sapMPanel {
+    border-radius: 8px !important;
+    border: 1px solid #e0e4e9 !important;
+    background: #fafbfc !important;
+}
+.ss-panel-soft .sapMPanelHdr {
+    background: #f5f6f7 !important;
+    border-bottom: 1px solid #e0e4e9 !important;
+    border-radius: 8px 8px 0 0 !important;
+    font-weight: 700 !important;
+    color: #556b8a !important;
+    font-size: 0.82rem !important;
+}
+
+/* Loyalty push card */
+.ss-loyalty-card {
+    background: #faf5ff;
+    border: 1px solid #d8b4fe;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    border-left: 4px solid #7c3aed;
+}
+.ss-push-preview {
+    background: #ffffff;
+    border: 1px solid #e9d5ff;
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   OBJECT PAGE — Score breakdown cards
+══════════════════════════════════════════════════════ */
+.ss-breakdown-card {
+    background: #f5f6f7;
+    border: 1px solid #e0e4e9;
+    border-radius: 8px;
+    padding: 0.8rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   LOGIN PAGE
+══════════════════════════════════════════════════════ */
+.shelfsense-login-page {
+    background: linear-gradient(145deg, #0b1622 0%, #152a42 50%, #0b1622 100%) !important;
+}
+.shelfsense-login-outer {
+    min-height: calc(100vh - 3rem);
+    padding: 1.5rem;
+}
+.shelfsense-login-card {
+    background: #ffffff;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.45) !important;
+    padding: 2.5rem 2.25rem 2rem !important;
+}
+.shelfsense-login-logo-circle {
+    width: 4.5rem; height: 4.5rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0057b8, #003d82);
+    box-shadow: 0 6px 20px rgba(0,61,130,0.5);
+    display: flex; align-items: center; justify-content: center;
+}
+.shelfsense-login-input.sapMInput {
+    border-radius: 8px !important;
+    border: 1.5px solid #c5d5ea !important;
+    background: #f5f6f7 !important;
+    height: 2.5rem !important;
+}
+.shelfsense-login-input.sapMInputFocused {
+    border-color: #0070f2 !important;
+    box-shadow: 0 0 0 3px rgba(0,112,242,0.12) !important;
+}
+.shelfsense-login-btn.sapMBtn {
+    border-radius: 8px !important;
+    height: 2.6rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    box-shadow: 0 4px 12px rgba(0,61,130,0.3) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   ANALYTICS — Sort buttons
+══════════════════════════════════════════════════════ */
+.shelfsense-sort-btn.sapMBtn {
+    font-size: 0.7rem !important; font-weight: 700 !important;
+    color: #556b8a !important; text-transform: uppercase !important;
+    letter-spacing: 0.05em !important; padding: 0 !important;
+    height: auto !important; min-width: 0 !important;
+}
+.shelfsense-sort-btn.sapMBtn:hover { color: #1d2d3e !important; background: transparent !important; }
+.shelfsense-sort-btn .sapUiIcon { font-size: 0.65rem !important; color: #9baec2 !important; }
+
+/* ══════════════════════════════════════════════════════
+   DONATION FLOW steps
+══════════════════════════════════════════════════════ */
+.shelfsense-step-active  { font-weight: 700 !important; color: #0057b8 !important; }
+.shelfsense-step-inactive{ color: #9baec2 !important; }
+.shelfsense-step-done    { font-weight: 700 !important; color: #107e3e !important; }
+
+/* ══════════════════════════════════════════════════════
+   CLASS-BASED TEXT STYLES (replaces inline style=)
+══════════════════════════════════════════════════════ */
+
+/* Shell header */
+.ss-app-title.sapMTitle .sapMTitleStyle { font-weight: 700 !important; color: #1d2d3e !important; }
+.ss-app-tag.sapMText { font-size: 0.72rem !important; color: #8696a9 !important; margin-left: 0.6rem !important; border-left: 1px solid #d9e4f0 !important; padding-left: 0.6rem !important; }
+.ss-store-text.sapMText { font-size: 0.82rem !important; font-weight: 600 !important; color: #1d2d3e !important; white-space: nowrap !important; }
+.ss-filter-label.sapMLabel { font-weight: 600 !important; color: #556b8a !important; }
+
+/* Table cells */
+.ss-batch-id-cell.sapMText { font-family: 'Courier New', monospace !important; font-size: 0.78rem !important; color: #556b8a !important; }
+.ss-product-name.sapMText { font-weight: 600 !important; color: #1d2d3e !important; }
+.ss-expiry-sub.sapMText { color: #8696a9 !important; font-size: 0.73rem !important; }
+.ss-risk-score-num.sapMText { font-weight: 700 !important; font-size: 0.88rem !important; color: #1d2d3e !important; line-height: 1.4 !important; }
+.ss-action-text.sapMText { font-weight: 500 !important; }
+.ss-table-title.sapMTitle .sapMTitleStyle { font-weight: 700 !important; color: #1d2d3e !important; font-size: 0.9rem !important; }
+.ss-table-count.sapMText { color: #8696a9 !important; font-size: 0.8rem !important; }
+.ss-footer-text.sapMText { font-size: 0.82rem !important; color: #556b8a !important; }
+
+/* Object page header */
+.ss-obj-title.sapMTitle .sapMTitleStyle { font-weight: 700 !important; color: #1d2d3e !important; }
+.ss-obj-subtitle.sapMText { font-size: 0.78rem !important; color: #556b8a !important; font-family: monospace !important; margin-top: 2px !important; }
+.ss-nav-position.sapMText { font-size: 0.75rem !important; line-height: 2.2rem !important; color: #556b8a !important; margin-right: 0.5rem !important; }
+.ss-risk-badge-header.sapMObjStatus { font-size: 0.9rem !important; font-weight: 700 !important; border-radius: 20px !important; padding: 0.2rem 0.7rem !important; }
+
+/* KPI header cards */
+.ss-kpi-score-value.sapMObjStatus { font-size: 2rem !important; font-weight: 800 !important; line-height: 1.1 !important; }
+.ss-kpi-of-100.sapMText { color: #8696a9 !important; font-size: 0.85rem !important; margin-left: 4px !important; }
+.ss-deadline-value.sapMText { font-size: 1.5rem !important; font-weight: 800 !important; color: #bb0000 !important; line-height: 1.2 !important; }
+.ss-deadline-sub.sapMText { font-size: 0.72rem !important; color: #bb0000 !important; }
+.ss-kpi-pct-value.sapMObjStatus { font-size: 1.5rem !important; font-weight: 800 !important; line-height: 1.2 !important; }
+.ss-kpi-sub.sapMText { font-size: 0.72rem !important; color: #8696a9 !important; }
+
+/* Form cards */
+.ss-card-title.sapMTitle .sapMTitleStyle { font-weight: 700 !important; color: #1d2d3e !important; }
+.ss-form-value-bold.sapMText { font-weight: 600 !important; }
+
+/* Insight boxes */
+.ss-insight-heading-green.sapMText { font-weight: 700 !important; font-size: 0.8rem !important; color: #107e3e !important; margin-bottom: 0.4rem !important; }
+.ss-insight-heading-blue.sapMText  { font-weight: 700 !important; font-size: 0.8rem !important; color: #0057b8 !important; margin-bottom: 0.4rem !important; }
+.ss-insight-row-label.sapMText  { font-size: 0.8rem !important; color: #374151 !important; }
+.ss-insight-value-green.sapMText { font-weight: 700 !important; color: #107e3e !important; font-size: 0.8rem !important; }
+.ss-insight-total-label.sapMText { font-weight: 700 !important; font-size: 0.82rem !important; color: #107e3e !important; }
+.ss-insight-total-value.sapMText { font-weight: 800 !important; color: #107e3e !important; font-size: 0.9rem !important; }
+
+/* AI section */
+.ss-ai-action-title.sapMTitle .sapMTitleStyle { color: #0057b8 !important; font-weight: 700 !important; }
+.ss-ai-action-reason.sapMText { color: #556b8a !important; max-width: 600px !important; margin-top: 4px !important; }
+.ss-loyalty-title.sapMTitle .sapMTitleStyle { color: #6b21a8 !important; font-weight: 700 !important; }
+.ss-push-from.sapMText    { font-size: 0.72rem !important; color: #6b7280 !important; font-weight: 600 !important; }
+.ss-push-title.sapMText   { font-weight: 700 !important; font-size: 0.9rem !important; color: #111827 !important; }
+.ss-push-body.sapMText    { font-size: 0.82rem !important; color: #374151 !important; margin-top: 2px !important; }
+.ss-push-audience.sapMText { font-size: 0.72rem !important; color: #6b21a8 !important; font-weight: 600 !important; }
+.ss-push-note.sapMText    { font-size: 0.75rem !important; color: #8696a9 !important; font-style: italic !important; margin-top: 6px !important; }
+
+/* Score breakdown */
+.ss-formula-text.sapMText   { color: #6b3fa0 !important; font-size: 0.78rem !important; font-weight: 600 !important; }
+.ss-breakdown-label.sapMText { font-weight: 600 !important; color: #1d2d3e !important; }
+.ss-breakdown-weight.sapMText { font-size: 0.72rem !important; color: #8696a9 !important; }
+.ss-breakdown-sub.sapMText   { color: #8696a9 !important; font-size: 0.8rem !important; }
+.ss-contrib-orange.sapMText  { font-weight: 700 !important; color: #e76500 !important; }
+.ss-contrib-blue.sapMText    { font-weight: 700 !important; color: #0070f2 !important; }
+.ss-contrib-red.sapMText     { font-weight: 700 !important; color: #bb0000 !important; }
+.ss-contrib-green.sapMText   { font-weight: 700 !important; color: #107e3e !important; }
+
+/* Take action */
+.ss-status-label.sapMText { font-size: 0.8rem !important; color: #8696a9 !important; }
+.ss-action-note.sapMText  { color: #8696a9 !important; font-size: 0.78rem !important; }
+
+/* ══════════════════════════════════════════════════════
+   MISC UTILITIES
+══════════════════════════════════════════════════════ */
+.shelfsense-batchid {
+    font-family: 'Courier New', monospace;
+    font-size: 0.72rem; color: #556b8a;
+    background: #eef3fb; padding: 0.08rem 0.3rem; border-radius: 4px;
+}
+.shelfsense-action-note { color: #9baec2; font-size: 0.73rem; }
+
+/* Backwards compat — old class names still used in Analytics/History/Donation */
+.shelfsense-card.sapMPanel {
+    border-radius: 10px !important;
+    border: 1px solid #e0e4e9 !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05) !important;
+    overflow: hidden; margin-bottom: 0.75rem;
+}
+.shelfsense-filter-toolbar.sapMTB {
+    background: #ffffff !important; border: 1px solid #e0e4e9 !important;
+    border-radius: 8px !important; padding: 0.3rem 0.8rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; margin-bottom: 0.5rem !important;
+}
+.shelfsense-table.sapMList {
+    border-radius: 10px !important; border: 1px solid #e0e4e9 !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05) !important;
+    overflow: hidden !important; background: #ffffff !important;
+}
+.shelfsense-table .sapMListTblHeaderCell {
+    background: #f5f6f7 !important; font-weight: 700 !important;
+    font-size: 0.7rem !important; color: #556b8a !important;
+    text-transform: uppercase !important; letter-spacing: 0.05em !important;
+    border-bottom: 2px solid #e0e4e9 !important; padding: 0.6rem 0.5rem !important;
+}
+.shelfsense-table-header.sapMTB {
+    background: #f5f6f7 !important; border-bottom: 1px solid #e0e4e9 !important;
+    border-radius: 10px 10px 0 0 !important; padding: 0.5rem 1rem !important;
+}
+.shelfsense-table-header .sapMTitle {
+    font-weight: 700 !important; color: #1d2d3e !important; font-size: 0.9rem !important;
+}
+.shelfsense-score-strip {
+    background: #ffffff; border: 1px solid #e0e4e9; border-radius: 10px;
+    padding: 0.5rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.shelfsense-deadline-box {
+    background: #fff8f8; border: 1.5px solid #f5aeae;
+    border-radius: 10px; padding: 0.5rem 1rem;
+}
+.shelfsense-push-preview {
+    background: #faf5ff; border: 1px solid #e9d5ff;
+    border-radius: 10px; padding: 0.85rem 1rem; border-left: 4px solid #7c3aed;
+}
+.shelfsense-breakdown-box {
+    background: #f5f6f7; border: 1px solid #e0e4e9;
+    border-radius: 8px; padding: 0.8rem;
+}

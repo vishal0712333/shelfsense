@@ -1,0 +1,292 @@
+<mvc:View
+    controllerName="expiry.app.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f">
+
+    <f:DynamicPage id="mainDynPage" headerExpanded="true" toggleHeaderOnTitleClick="false" showFooter="true">
+
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox alignItems="Center">
+                        <VBox justifyContent="Center" alignItems="Center"
+                            class="ss-shell-logo sapUiSmallMarginEnd">
+                            <core:Icon src="sap-icon://shelf" size="1.1rem" color="#ffffff" />
+                        </VBox>
+                        <VBox justifyContent="Center">
+                            <HBox alignItems="Center">
+                                <Title text="ShelfSense" level="H4" class="ss-app-title" />
+                                <Text text="AI Expiry Intelligence" class="ss-app-tag" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </f:heading>
+                <f:snappedHeading>
+                    <HBox alignItems="Center">
+                        <VBox justifyContent="Center" alignItems="Center"
+                            class="ss-shell-logo-sm sapUiTinyMarginEnd">
+                            <core:Icon src="sap-icon://shelf" size="0.85rem" color="#ffffff" />
+                        </VBox>
+                        <Title text="ShelfSense" level="H5" class="ss-app-title" />
+                    </HBox>
+                </f:snappedHeading>
+                <f:content>
+                    <HBox justifyContent="Center" alignItems="Center" width="100%">
+                        <HBox alignItems="Center" class="ss-store-badge">
+                            <core:Icon src="sap-icon://locate-me" size="0.8rem"
+                                color="#0070f2" class="sapUiTinyMarginEnd" />
+                            <Text id="storeStatus" text="" class="ss-store-text" />
+                        </HBox>
+                    </HBox>
+                </f:content>
+                <f:actions>
+                    <Button icon="sap-icon://refresh" text="Refresh" press="onRefresh"
+                        type="Transparent" tooltip="Refresh batch data" />
+                    <Button id="surgeBtn" icon="sap-icon://journey-arrive" text="Surge: OFF"
+                        press="onToggleSurge" type="Transparent"
+                        tooltip="Toggle High Footfall mode — adjusts projected sales" />
+                    <Button id="userMenuBtn" icon="sap-icon://employee"
+                        press="onShowUserMenu" type="Transparent" tooltip="Account" />
+                </f:actions>
+                <f:navigationActions>
+                    <Button icon="sap-icon://home" type="Transparent" tooltip="Home" />
+                </f:navigationActions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <l:Grid defaultSpan="XL2 L3 M6 S6"
+                    class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom">
+                    <l:content>
+
+                        <GenericTile header="Critical" subheader="Needs immediate action"
+                            press="onFilterByLevel('Critical')" frameType="TwoByOne"
+                            class="ss-tile ss-tile-critical">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{appModel>/summary/critical}"
+                                    valueColor="Critical" icon="sap-icon://warning2"
+                                    scale=" batches" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="High Risk" subheader="Act today"
+                            press="onFilterByLevel('High')" frameType="TwoByOne"
+                            class="ss-tile ss-tile-high">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{appModel>/summary/high}"
+                                    valueColor="Critical" icon="sap-icon://status-negative"
+                                    scale=" batches" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Medium Risk" subheader="Plan this week"
+                            press="onFilterByLevel('Medium')" frameType="TwoByOne"
+                            class="ss-tile ss-tile-medium">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{appModel>/summary/medium}"
+                                    valueColor="Neutral" icon="sap-icon://status-in-process"
+                                    scale=" batches" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Est. Loss" subheader="If no action taken"
+                            frameType="TwoByOne" class="ss-tile ss-tile-critical">
+                            <tileContent><TileContent><content>
+                                <NumericContent id="lossNumeric"
+                                    value="{path:'appModel>/summary/total_estimated_loss_inr', formatter:'.formatter.formatTileInr'}"
+                                    valueColor="Critical" icon="sap-icon://money-bills"
+                                    withMargin="false" formatterValue="true"
+                                    truncateValueTo="12" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Donations Today" subheader="Scheduled pickups"
+                            frameType="TwoByOne" class="ss-tile ss-tile-positive">
+                            <tileContent><TileContent><content>
+                                <NumericContent value="{appModel>/summary/donations_today}"
+                                    valueColor="Good" icon="sap-icon://heart"
+                                    scale=" done" withMargin="false" />
+                            </content></TileContent></tileContent>
+                        </GenericTile>
+
+                    </l:content>
+                </l:Grid>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <VBox class="sapUiSmallMarginBeginEnd">
+
+                <MessageStrip id="staleBanner" text="" type="Error" showIcon="true"
+                    showCloseButton="true" visible="false"
+                    class="sapUiSmallMarginBottom sapUiSmallMarginTop" />
+                <MessageStrip id="surgeBanner" text="" type="Information" showIcon="true"
+                    showCloseButton="false" visible="false"
+                    class="sapUiSmallMarginBottom" />
+
+                <Toolbar class="ss-filter-toolbar sapUiTinyMarginBottom">
+                    <Label text="Risk Level:" class="ss-filter-label sapUiSmallMarginEnd" />
+                    <SegmentedButton id="riskFilter" selectionChange="onRiskFilterChange">
+                        <items>
+                            <SegmentedButtonItem key="all"      text="All" />
+                            <SegmentedButtonItem key="Critical" text="Critical" />
+                            <SegmentedButtonItem key="High"     text="High" />
+                            <SegmentedButtonItem key="Medium"   text="Medium" />
+                            <SegmentedButtonItem key="Low"      text="Low" />
+                        </items>
+                    </SegmentedButton>
+                    <ToolbarSpacer />
+                    <Button id="bulkApproveBtn" text="Bulk Approve"
+                        icon="sap-icon://accept" type="Emphasized"
+                        press="onBulkApprove" visible="false"
+                        class="sapUiSmallMarginEnd" />
+                    <SearchField id="searchField"
+                        placeholder="Search product, batch, category..."
+                        width="16rem" search="onSearch" liveChange="onSearch" />
+                </Toolbar>
+
+                <Table id="batchTable"
+                    items="{appModel>/batches}"
+                    growing="true"
+                    growingThreshold="15"
+                    growingScrollToLoad="true"
+                    alternateRowColors="true"
+                    sticky="ColumnHeaders"
+                    popinLayout="GridSmall"
+                    mode="MultiSelect"
+                    selectionChange="onTableSelectionChange"
+                    class="ss-main-table">
+
+                    <headerToolbar>
+                        <OverflowToolbar class="ss-table-toolbar">
+                            <Title id="tableTitle" text="Batch Inventory" level="H5"
+                                class="ss-table-title" />
+                            <ToolbarSpacer />
+                            <Text id="tableCountText" text="" class="ss-table-count" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="6.5rem"><Text text="Batch ID" /></Column>
+                        <Column><Text text="Product" /></Column>
+                        <Column width="9rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Category" /></Column>
+                        <Column width="6rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true"><Text text="Days Left" /></Column>
+                        <Column width="5rem" hAlign="End" minScreenWidth="Desktop" demandPopin="true"><Text text="Stock" /></Column>
+                        <Column width="9rem" hAlign="Center"><Text text="Risk Score" /></Column>
+                        <Column width="8rem" hAlign="Center"><Text text="Risk Level" /></Column>
+                        <Column minScreenWidth="Tablet" demandPopin="true"><Text text="AI Recommendation" /></Column>
+                        <Column width="7rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true"><Text text="Urgency" /></Column>
+                        <Column width="8rem" hAlign="End" minScreenWidth="Desktop" demandPopin="true"><Text text="Est. Loss" /></Column>
+                        <Column width="7rem" hAlign="Center"><Text text="Approve" /></Column>
+                        <Column width="4.5rem" hAlign="Center"><Text text="" /></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem type="Inactive"
+                            class="{path:'appModel>recommended_action', formatter:'.formatter.donationRowClass'}">
+                            <cells>
+
+                                <Text text="{appModel>batch_id}" class="ss-batch-id-cell" />
+
+                                <VBox>
+                                    <Text text="{appModel>product_name}" class="ss-product-name" />
+                                    <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                        <core:Icon src="sap-icon://appointment-2" size="0.68rem"
+                                            color="#adb5bd" class="sapUiTinyMarginEnd" />
+                                        <Text text="{appModel>expiry_date}" class="ss-expiry-sub" />
+                                    </HBox>
+                                </VBox>
+
+                                <ObjectStatus text="{appModel>category}"
+                                    state="Information" icon="sap-icon://tag" />
+
+                                <ObjectNumber number="{appModel>days_to_expiry}" unit="d"
+                                    state="{path:'appModel>days_to_expiry', formatter:'.formatDaysState'}"
+                                    textAlign="Center" />
+
+                                <Text text="{appModel>stock_qty}" textAlign="End" />
+
+                                <VBox alignItems="Center">
+                                    <Text text="{appModel>risk_score}" class="ss-risk-score-num" />
+                                    <ProgressIndicator percentValue="{appModel>risk_score}"
+                                        displayValue=""
+                                        state="{path:'appModel>risk_level', formatter:'.formatter.riskStateColor'}"
+                                        width="72px" />
+                                </VBox>
+
+                                <VBox alignItems="Start">
+                                    <ObjectStatus
+                                        text="{appModel>risk_level}"
+                                        state="{path:'appModel>risk_level', formatter:'.formatter.riskStateColor'}"
+                                        icon="{path:'appModel>risk_level', formatter:'.formatter.riskIcon'}"
+                                        inverted="true" />
+                                    <Text text="⚡ Escalated"
+                                        visible="{path:'appModel>days_to_expiry', formatter:'.formatter.isEscalated'}"
+                                        class="shelfsense-escalated-chip" />
+                                </VBox>
+
+                                <HBox alignItems="Center">
+                                    <core:Icon
+                                        src="{path:'appModel>recommended_action', formatter:'.formatter.actionIcon'}"
+                                        color="#0070f2" size="1rem" class="sapUiSmallMarginEnd" />
+                                    <Text text="{appModel>recommended_action}" class="ss-action-text" />
+                                </HBox>
+
+                                <ObjectStatus text="{appModel>action_urgency}"
+                                    state="{path:'appModel>action_urgency', formatter:'.formatter.urgencyColor'}" />
+
+                                <ObjectStatus
+                                    text="{path:'appModel>estimated_loss_inr', formatter:'.formatter.formatInr'}"
+                                    state="Error" />
+
+                                <Button
+                                    text="{path:'appModel>recommended_action', formatter:'.formatter.approveButtonText'}"
+                                    type="{path:'appModel>recommended_action', formatter:'.formatter.approveButtonType'}"
+                                    icon="{path:'appModel>recommended_action', formatter:'.formatter.approveButtonIcon'}"
+                                    press="onApproveFromTable"
+                                    visible="{= ${appModel>recommended_action} !== 'Monitor' }">
+                                    <customData>
+                                        <core:CustomData key="batchId" value="{appModel>batch_id}" />
+                                    </customData>
+                                </Button>
+
+                                <Button icon="sap-icon://slim-arrow-right" type="Transparent"
+                                    tooltip="View batch detail" press="onDetailFromTable">
+                                    <customData>
+                                        <core:CustomData key="batchId" value="{appModel>batch_id}" />
+                                    </customData>
+                                </Button>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                    <noData>
+                        <IllustratedMessage illustrationType="sapIllus-NoData"
+                            title="No batches found"
+                            description="Adjust the filter or search to see results." />
+                    </noData>
+                </Table>
+
+            </VBox>
+        </f:content>
+
+        <f:footer>
+            <OverflowToolbar class="ss-footer-toolbar">
+                <core:Icon src="sap-icon://ai" color="#0070f2" class="sapUiSmallMarginEnd" />
+                <Text id="footerText" text="Loading..." class="ss-footer-text" />
+                <ToolbarSpacer />
+                <Button text="Today's Log"  icon="sap-icon://activity-individual" type="Transparent" press="onViewLog" />
+                <ToolbarSeparator />
+                <Button text="Compare"      icon="sap-icon://compare"   type="Transparent" press="onNavCompare" />
+                <Button text="History"      icon="sap-icon://history"   type="Transparent" press="onNavHistory" />
+                <Button text="Analytics"    icon="sap-icon://bar-chart" type="Transparent" press="onNavAnalytics" />
+            </OverflowToolbar>
+        </f:footer>
+
+    </f:DynamicPage>
+</mvc:View>
